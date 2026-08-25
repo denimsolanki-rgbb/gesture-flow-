@@ -1,0 +1,6 @@
+{
+  "name": "GestureFlow",
+  "description": "Real-time AI-powered hand gesture control web application with computer vision tracking, interactive modes, and custom mappings.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

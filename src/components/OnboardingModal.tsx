@@ -37,36 +37,41 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   return (
     <div
       id="onboarding-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-lg animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1C1C]/80 p-4 backdrop-blur-sm animate-fade-in"
     >
       <div
         id="onboarding-modal"
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 p-6 md:p-8 shadow-2xl backdrop-blur-2xl"
+        className="relative w-full max-w-lg overflow-hidden border border-[#1C1C1C] bg-[#F9F7F2] text-[#1C1C1C] p-6 md:p-8 shadow-2xl"
       >
         {/* Step Indicator */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-6 border-b border-[#1C1C1C]/15 pb-3">
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 rounded-full transition-all ${
-                  s === step ? 'w-8 bg-cyan-400' : s < step ? 'w-2 bg-emerald-400' : 'w-2 bg-slate-700'
+                className={`h-1.5 transition-all ${
+                  s === step ? 'w-10 bg-[#8B4513]' : s < step ? 'w-4 bg-[#1C1C1C]' : 'w-4 bg-[#E5E1D8]'
                 }`}
               />
             ))}
           </div>
-          <span className="text-xs font-mono text-slate-400">Step {step} of 4</span>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#8B4513] font-bold">
+            PROLOGUE — {step} OF 4
+          </span>
         </div>
 
         {/* Step 1: Welcome */}
         {step === 1 && (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-xl shadow-cyan-500/25">
-              <Sparkles className="h-8 w-8 text-white" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#EFECE6] border border-[#1C1C1C]/30 text-[#8B4513]">
+              <Sparkles className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-black text-slate-100">Welcome to GestureFlow</h2>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
-              Control media, presentation slides, image galleries, and computer interfaces in real-time with optical hand tracking.
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8B4513] block">
+              SPATIAL INTERFACE SUITE
+            </span>
+            <h2 className="text-2xl font-serif font-bold text-[#1C1C1C]">The Air-Touch Paradigm</h2>
+            <p className="text-sm font-serif italic text-[#1C1C1C]/75 leading-relaxed max-w-sm mx-auto">
+              Control media, presentation decks, curated image galleries, and mouse pointers with real-time optical hand telemetry.
             </p>
           </div>
         )}
@@ -74,16 +79,19 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         {/* Step 2: Camera & Privacy */}
         {step === 2 && (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-600 shadow-xl shadow-emerald-500/25">
-              <Camera className="h-8 w-8 text-white" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#EFECE6] border border-[#1C1C1C]/30 text-[#8B4513]">
+              <Camera className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-black text-slate-100">Zero-Cloud Local Privacy</h2>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
-              Computer vision hand landmarking runs 100% locally in your browser with WebAssembly. No video frames or images are ever transmitted to any server.
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8B4513] block">
+              PRIVACY ASSURANCE
+            </span>
+            <h2 className="text-2xl font-serif font-bold text-[#1C1C1C]">Local WebAssembly Inference</h2>
+            <p className="text-sm font-serif italic text-[#1C1C1C]/75 leading-relaxed max-w-sm mx-auto">
+              Computer vision hand landmarking runs 100% locally in your browser. Video feeds never touch external servers or storage networks.
             </p>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-800 text-xs text-emerald-400 font-medium">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Camera frames never leave this device</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#EFECE6] border border-[#1C1C1C]/20 text-[11px] text-[#1C1C1C] font-mono">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#8B4513]" />
+              <span>Camera frames remain isolated on this device</span>
             </div>
           </div>
         )}
@@ -91,40 +99,43 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         {/* Step 3: Core Gestures */}
         {step === 3 && (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-purple-500 to-indigo-600 shadow-xl shadow-purple-500/25">
-              <Hand className="h-8 w-8 text-white" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#EFECE6] border border-[#1C1C1C]/30 text-[#8B4513]">
+              <Hand className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-black text-slate-100">Learn Key Gestures</h2>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8B4513] block">
+              TAXONOMY
+            </span>
+            <h2 className="text-2xl font-serif font-bold text-[#1C1C1C]">Primary Gestures</h2>
             <div className="grid grid-cols-2 gap-2.5 text-left max-w-sm mx-auto pt-2">
-              <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center gap-2">
-                <span className="text-xl">✋</span>
+              <div className="p-2.5 bg-[#EFECE6] border border-[#1C1C1C]/20 flex items-center gap-2">
+                <span className="text-2xl">✋</span>
                 <div>
-                  <span className="text-xs font-bold text-slate-200 block">Open Palm</span>
-                  <span className="text-[10px] text-slate-400">Play / Pause</span>
+                  <span className="text-xs font-serif font-bold text-[#1C1C1C] block">Open Palm</span>
+                  <span className="text-[10px] font-mono text-[#1C1C1C]/60">PLAY / PAUSE</span>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center gap-2">
-                <span className="text-xl">👉</span>
+              <div className="p-2.5 bg-[#EFECE6] border border-[#1C1C1C]/20 flex items-center gap-2">
+                <span className="text-2xl">👉</span>
                 <div>
-                  <span className="text-xs font-bold text-slate-200 block">Point / Swipe</span>
-                  <span className="text-[10px] text-slate-400">Next / Prev</span>
+                  <span className="text-xs font-serif font-bold text-[#1C1C1C] block">Point Vector</span>
+                  <span className="text-[10px] font-mono text-[#1C1C1C]/60">NEXT / PREV</span>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center gap-2">
-                <span className="text-xl">🤏</span>
+              <div className="p-2.5 bg-[#EFECE6] border border-[#1C1C1C]/20 flex items-center gap-2">
+                <span className="text-2xl">🤏</span>
                 <div>
-                  <span className="text-xs font-bold text-slate-200 block">Pinch</span>
-                  <span className="text-[10px] text-slate-400">Select & Click</span>
+                  <span className="text-xs font-serif font-bold text-[#1C1C1C] block">Pinch</span>
+                  <span className="text-[10px] font-mono text-[#1C1C1C]/60">SELECT & CLICK</span>
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center gap-2">
-                <span className="text-xl">✊</span>
+              <div className="p-2.5 bg-[#EFECE6] border border-[#1C1C1C]/20 flex items-center gap-2">
+                <span className="text-2xl">✊</span>
                 <div>
-                  <span className="text-xs font-bold text-slate-200 block">Closed Fist</span>
-                  <span className="text-[10px] text-slate-400">Stop / Lock</span>
+                  <span className="text-xs font-serif font-bold text-[#1C1C1C] block">Closed Fist</span>
+                  <span className="text-[10px] font-mono text-[#1C1C1C]/60">HOLD / STOP</span>
                 </div>
               </div>
             </div>
@@ -134,33 +145,36 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         {/* Step 4: Ready to Start */}
         {step === 4 && (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-cyan-400 to-emerald-500 shadow-xl shadow-cyan-500/25">
-              <Zap className="h-8 w-8 text-white" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#EFECE6] border border-[#1C1C1C]/30 text-[#8B4513]">
+              <Zap className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl font-black text-slate-100">You're All Set!</h2>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
-              Click below to grant camera access and activate real-time spatial hand gesture recognition.
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8B4513] block">
+              INITIATION
+            </span>
+            <h2 className="text-2xl font-serif font-bold text-[#1C1C1C]">Commence Session</h2>
+            <p className="text-sm font-serif italic text-[#1C1C1C]/75 leading-relaxed max-w-sm mx-auto">
+              Grant optical sensor permissions to initialize real-time continuous gesture tracking.
             </p>
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="mt-8 flex items-center justify-between border-t border-slate-800/80 pt-4">
+        <div className="mt-8 flex items-center justify-between border-t border-[#1C1C1C]/15 pt-4">
           <button
             onClick={() => {
               onStartCamera();
               onComplete();
             }}
-            className="text-xs text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-xs font-mono uppercase text-[#1C1C1C]/60 hover:text-[#1C1C1C] transition-colors"
           >
-            Skip Tutorial
+            Skip Intro
           </button>
 
           <button
             onClick={handleNext}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white text-xs font-bold shadow-lg shadow-cyan-500/25 active:scale-95 transition-all"
+            className="flex items-center gap-2 px-6 py-2 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono uppercase font-bold tracking-wider shadow-md active:scale-95 transition-all"
           >
-            <span>{step === 4 ? 'Enable Camera & Start' : 'Continue'}</span>
+            <span>{step === 4 ? 'Enable Camera' : 'Next Step'}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -168,3 +182,4 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     </div>
   );
 };
+

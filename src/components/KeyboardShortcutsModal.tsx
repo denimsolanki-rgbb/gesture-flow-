@@ -28,29 +28,34 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
   return (
     <div
       id="shortcuts-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1C1C]/75 p-4 backdrop-blur-sm animate-fade-in"
     >
       <div
         id="shortcuts-modal"
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 p-6 shadow-2xl backdrop-blur-2xl"
+        className="relative w-full max-w-lg overflow-hidden border border-[#1C1C1C] bg-[#F9F7F2] text-[#1C1C1C] p-6 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center justify-between border-b border-[#1C1C1C]/20 pb-3">
           <div className="flex items-center gap-2.5">
-            <Keyboard className="h-5 w-5 text-cyan-400" />
-            <h3 className="text-base font-bold text-slate-100">Keyboard Fallback Shortcuts</h3>
+            <Keyboard className="h-5 w-5 text-[#8B4513]" />
+            <div>
+              <span className="text-[9px] font-mono uppercase font-bold tracking-widest text-[#8B4513] block">
+                SYSTEM BINDINGS
+              </span>
+              <h3 className="text-lg font-serif font-bold text-[#1C1C1C]">Hardware Keyboard Fallbacks</h3>
+            </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white">
+          <button onClick={onClose} className="p-1 text-[#1C1C1C]/60 hover:text-[#1C1C1C]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Shortcuts List */}
-        <div className="my-5 divide-y divide-slate-800/80 max-h-96 overflow-y-auto pr-1">
+        <div className="my-5 divide-y divide-[#1C1C1C]/10 max-h-96 overflow-y-auto pr-1">
           {SHORTCUTS.map((s, idx) => (
             <div key={idx} className="flex items-center justify-between py-2.5 text-xs">
-              <span className="text-slate-300 font-medium">{s.action}</span>
-              <kbd className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-cyan-300 font-bold shadow-sm">
+              <span className="text-[#1C1C1C] font-serif">{s.action}</span>
+              <kbd className="px-2.5 py-1 bg-[#EFECE6] border border-[#1C1C1C]/30 font-mono text-[#8B4513] font-bold shadow-xs text-[11px]">
                 {s.key}
               </kbd>
             </div>
@@ -58,16 +63,17 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-800 pt-3 text-[11px] text-slate-400 flex items-center justify-between">
-          <span>All shortcuts are active globally across the interface</span>
+        <div className="border-t border-[#1C1C1C]/20 pt-3 text-[11px] font-mono text-[#1C1C1C]/60 flex items-center justify-between">
+          <span className="uppercase text-[9px]">Global Hotkeys Active</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors"
+            className="px-4 py-1.5 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono font-bold uppercase transition-colors"
           >
-            Close
+            Dismiss
           </button>
         </div>
       </div>
     </div>
   );
 };
+

@@ -21,6 +21,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   fpsDisplay: true,
   debugMode: false,
   actionNotification: true,
+  temporalSmoothing: true,
+  smoothingResponsiveness: 0.75,
 };
 
 export const DEFAULT_GESTURE_MAPPINGS: GestureMappingConfig = {

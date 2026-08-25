@@ -13,6 +13,11 @@ import {
   Activity,
   Layers,
   Hand,
+  Waves,
+  Play,
+  Keyboard,
+  ExternalLink,
+  HelpCircle,
 } from 'lucide-react';
 import { AppSettings, DetectedHand, GestureRecognitionResult } from '../types';
 import { drawHandOverlay } from '../utils/handTracker';
@@ -33,6 +38,8 @@ interface CameraViewProps {
   availableDevices: MediaDeviceInfo[];
   selectedDeviceId: string;
   onSelectDevice: (deviceId: string) => void;
+  onOpenSimulator?: () => void;
+  onOpenShortcuts?: () => void;
 }
 
 export const CameraView: React.FC<CameraViewProps> = ({
@@ -51,8 +58,11 @@ export const CameraView: React.FC<CameraViewProps> = ({
   availableDevices,
   selectedDeviceId,
   onSelectDevice,
+  onOpenSimulator,
+  onOpenShortcuts,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [showTroubleshootDetails, setShowTroubleshootDetails] = useState(false);
 
   // Redraw canvas whenever detectedHands or settings change
   useEffect(() => {
@@ -78,19 +88,23 @@ export const CameraView: React.FC<CameraViewProps> = ({
     <div
       id="camera-view-panel"
       ref={containerRef}
-      className="relative flex flex-col overflow-hidden rounded-3xl border border-slate-800/90 bg-slate-950/80 backdrop-blur-2xl shadow-2xl transition-all"
+      className="relative flex flex-col overflow-hidden border border-[#1C1C1C] bg-[#EFECE6] shadow-sm transition-all"
     >
-      {/* Top Camera Controls Overlay */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-950/90 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-xl border border-slate-800">
+      {/* Top Camera Controls Editorial Header */}
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1C1C]/15 bg-[#E5E1D8] px-4 py-2.5">
+        <div className="flex items-center gap-3">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513]">
+            FIG. 01 — OPTICAL SENSOR
+          </span>
+
+          <div className="flex items-center gap-1.5 bg-[#F9F7F2] px-2.5 py-1 border border-[#1C1C1C]/15">
             <span
-              className={`h-2 w-2 rounded-full ${
-                isCameraActive ? (hasHands ? 'bg-emerald-400 animate-pulse' : 'bg-cyan-400') : 'bg-slate-500'
+              className={`h-1.5 w-1.5 rounded-full ${
+                isCameraActive ? (hasHands ? 'bg-[#8B4513]' : 'bg-[#1C1C1C]') : 'bg-[#1C1C1C]/30'
               }`}
             />
-            <span className="text-xs font-semibold text-slate-200">
-              {isCameraActive ? (hasHands ? 'Tracking Active' : 'Searching for Hand') : 'Camera Off'}
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#1C1C1C]">
+              {isCameraActive ? (hasHands ? 'Tracking Active' : 'Scanning...') : 'Offline'}
             </span>
           </div>
 
@@ -99,7 +113,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               id="camera-select-dropdown"
               value={selectedDeviceId}
               onChange={(e) => onSelectDevice(e.target.value)}
-              className="bg-slate-900 border border-slate-800 text-xs text-slate-300 rounded-xl px-2.5 py-1 focus:outline-none focus:border-cyan-500 max-w-[150px] truncate"
+              className="bg-[#F9F7F2] border border-[#1C1C1C]/20 text-xs text-[#1C1C1C] px-2 py-1 focus:outline-none focus:border-[#8B4513] max-w-[150px] truncate"
             >
               {availableDevices.map((dev, i) => (
                 <option key={dev.deviceId || i} value={dev.deviceId}>
@@ -116,34 +130,48 @@ export const CameraView: React.FC<CameraViewProps> = ({
           <button
             id="mirror-camera-btn"
             onClick={() => onUpdateSettings({ mirrorCamera: !settings.mirrorCamera })}
-            className={`p-1.5 rounded-lg border text-xs transition-colors ${
+            className={`p-1.5 border text-xs transition-colors ${
               settings.mirrorCamera
-                ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20 hover:border-[#1C1C1C]'
             }`}
             title="Mirror Camera Preview"
           >
-            <FlipHorizontal className="h-4 w-4" />
+            <FlipHorizontal className="h-3.5 w-3.5" />
           </button>
 
           {/* Skeleton Overlay toggle */}
           <button
             id="landmarks-toggle-btn"
             onClick={() => onUpdateSettings({ showLandmarks: !settings.showLandmarks })}
-            className={`p-1.5 rounded-lg border text-xs transition-colors ${
+            className={`p-1.5 border text-xs transition-colors ${
               settings.showLandmarks
-                ? 'bg-purple-500/10 text-purple-400 border-purple-500/30'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#8B4513] text-[#F9F7F2] border-[#8B4513]'
+                : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20 hover:border-[#1C1C1C]'
             }`}
             title="Toggle Hand Skeleton Landmarks"
           >
-            {settings.showLandmarks ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+            {settings.showLandmarks ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+          </button>
+
+          {/* Dynamic Temporal Smoothing toggle */}
+          <button
+            id="smoothing-toggle-btn"
+            onClick={() => onUpdateSettings({ temporalSmoothing: !settings.temporalSmoothing })}
+            className={`p-1.5 border text-xs transition-colors ${
+              settings.temporalSmoothing
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'bg-[#F9F7F2] text-[#1C1C1C]/50 border-[#1C1C1C]/20 hover:border-[#1C1C1C]'
+            }`}
+            title={settings.temporalSmoothing ? 'Dynamic Temporal Smoothing: ON (1-Euro Adaptive Filter)' : 'Dynamic Temporal Smoothing: OFF (Raw Video Stream)'}
+          >
+            <Waves className="h-3.5 w-3.5" />
           </button>
 
           {/* FPS Badge */}
           {settings.fpsDisplay && (
-            <div className="bg-slate-900/90 border border-slate-800 px-2 py-1 rounded-lg text-[11px] font-mono text-cyan-400 flex items-center gap-1">
-              <Activity className="h-3 w-3" />
+            <div className="bg-[#F9F7F2] border border-[#1C1C1C]/20 px-2 py-1 text-[10px] font-mono text-[#1C1C1C] flex items-center gap-1">
+              <Activity className="h-3 w-3 text-[#8B4513]" />
               <span>{fps} FPS</span>
             </div>
           )}
@@ -151,7 +179,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
       </div>
 
       {/* Main Video & Tracking Stage */}
-      <div className="relative aspect-video w-full overflow-hidden bg-slate-950 flex items-center justify-center min-h-[300px] md:min-h-[380px]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#1C1C1C] flex items-center justify-center min-h-[300px] md:min-h-[380px]">
         {/* Hidden or Active Video Element */}
         <video
           ref={videoRef}
@@ -175,61 +203,113 @@ export const CameraView: React.FC<CameraViewProps> = ({
 
         {/* State 1: Camera Permission Denied or Error */}
         {cameraError && (
-          <div className="relative z-20 flex flex-col items-center justify-center p-6 text-center max-w-md">
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 mb-3">
-              <AlertTriangle className="h-8 w-8" />
+          <div className="relative z-20 flex flex-col items-center justify-center p-5 text-center max-w-lg bg-[#F9F7F2] border border-[#1C1C1C] m-3 shadow-xl max-h-[92%] overflow-y-auto">
+            <div className="p-2.5 border border-[#8B4513]/30 text-[#8B4513] mb-2.5 bg-[#EFECE6]">
+              <AlertTriangle className="h-6 w-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-100 mb-1">Camera Access Notice</h3>
-            <p className="text-xs text-slate-400 mb-4">{cameraError}</p>
-            <button
-              id="retry-camera-btn"
-              onClick={onRetryCamera}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white text-xs font-semibold shadow-lg shadow-cyan-500/25 transition-all"
-            >
-              <RefreshCw className="h-4 w-4" />
-              Try Again
-            </button>
+            <span className="text-[9px] font-mono uppercase font-bold tracking-widest text-[#8B4513] block mb-0.5">
+              SECURITY & PERMISSIONS
+            </span>
+            <h3 className="text-base font-bold italic font-serif text-[#1C1C1C] mb-1">Camera Access Restricted</h3>
+            <p className="text-xs text-[#1C1C1C]/80 mb-3 leading-relaxed max-w-sm">
+              {cameraError}
+            </p>
+
+            {/* Quick Actions Row */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+              <button
+                id="retry-camera-btn"
+                onClick={onRetryCamera}
+                className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono font-bold uppercase tracking-wider transition-all"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Retry Camera
+              </button>
+
+              {onOpenSimulator && (
+                <button
+                  id="error-open-simulator-btn"
+                  onClick={onOpenSimulator}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#EFECE6] hover:bg-[#E5E1D8] border border-[#1C1C1C] text-[#1C1C1C] text-xs font-mono font-bold uppercase tracking-wider transition-all"
+                >
+                  <Play className="h-3.5 w-3.5 text-[#8B4513]" />
+                  Virtual Simulator
+                </button>
+              )}
+
+              {onOpenShortcuts && (
+                <button
+                  id="error-open-shortcuts-btn"
+                  onClick={onOpenShortcuts}
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EFECE6] hover:bg-[#E5E1D8] border border-[#1C1C1C]/30 text-[#1C1C1C] text-xs font-mono font-bold uppercase tracking-wider transition-all"
+                >
+                  <Keyboard className="h-3.5 w-3.5" />
+                  Keys
+                </button>
+              )}
+            </div>
+
+            {/* Step-by-Step Resolution Toggle / Guidance */}
+            <div className="w-full text-left bg-[#EFECE6] border border-[#1C1C1C]/20 p-3 text-xs space-y-2 mt-1">
+              <div className="flex items-center justify-between font-mono font-bold text-[10px] text-[#8B4513] uppercase border-b border-[#1C1C1C]/15 pb-1">
+                <span className="flex items-center gap-1">
+                  <HelpCircle className="h-3.5 w-3.5" />
+                  Troubleshooting Resolution:
+                </span>
+              </div>
+              <ul className="list-decimal list-inside space-y-1 text-[11px] font-serif text-[#1C1C1C]/85">
+                <li>
+                  <strong>Browser Permissions:</strong> Click the lock/camera icon in your address bar and toggle <em>Camera</em> to <strong>Allow</strong>.
+                </li>
+                <li>
+                  <strong>System OS Permissions:</strong> In Mac (<em>System Settings &gt; Privacy &gt; Camera</em>) or Windows (<em>Settings &gt; Camera Privacy</em>), verify camera access is enabled for your browser.
+                </li>
+                <li>
+                  <strong>Simulation Playground:</strong> Click <em>Virtual Simulator</em> above to test all gestures, slides, media player, and air-mouse without camera hardware.
+                </li>
+              </ul>
+            </div>
           </div>
         )}
 
         {/* State 2: Camera Inactive / Disabled */}
         {!isCameraActive && !cameraError && !isLoadingAI && (
-          <div className="relative z-20 flex flex-col items-center justify-center p-6 text-center max-w-sm">
-            <div className="p-4 rounded-3xl bg-slate-900/90 border border-slate-800 text-slate-400 mb-3.5 shadow-xl">
-              <CameraOff className="h-9 w-9 text-slate-500" />
+          <div className="relative z-20 flex flex-col items-center justify-center p-8 text-center max-w-sm bg-[#F9F7F2] border border-[#1C1C1C] m-4 shadow-sm">
+            <div className="p-3.5 bg-[#E5E1D8] border border-[#1C1C1C]/30 text-[#8B4513] mb-3">
+              <CameraOff className="h-7 w-7" />
             </div>
-            <h3 className="text-base font-bold text-slate-100 mb-1">Camera is Currently Offline</h3>
-            <p className="text-xs text-slate-400 mb-5 leading-relaxed">
-              Camera access is required for real-time AI hand landmark detection and gesture control.
+            <h3 className="text-lg font-serif font-bold italic text-[#1C1C1C] mb-1">Optical Stream Offline</h3>
+            <p className="text-xs text-[#1C1C1C]/70 mb-5 leading-relaxed">
+              Camera access enables local on-device computer vision for gesture navigation and spatial manipulation.
             </p>
             <button
               id="enable-camera-btn"
               onClick={onToggleCamera}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white text-xs font-bold shadow-lg shadow-cyan-500/25 active:scale-95 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-bold uppercase tracking-wider active:scale-98 transition-all"
             >
               <Camera className="h-4 w-4" />
-              Enable Camera
+              Initialize Camera
             </button>
           </div>
         )}
 
         {/* State 3: Initializing AI Model / MediaPipe */}
         {isLoadingAI && (
-          <div className="relative z-20 flex flex-col items-center justify-center p-6 text-center">
-            <div className="relative flex h-12 w-12 items-center justify-center mb-3">
-              <div className="absolute inset-0 rounded-full border-2 border-cyan-500/20 border-t-cyan-400 animate-spin" />
-              <Sparkles className="h-5 w-5 text-cyan-400" />
+          <div className="relative z-20 flex flex-col items-center justify-center p-6 text-center bg-[#F9F7F2] border border-[#1C1C1C] m-4">
+            <div className="relative flex h-10 w-10 items-center justify-center mb-3">
+              <div className="absolute inset-0 border-2 border-[#8B4513] border-t-transparent animate-spin" />
+              <Sparkles className="h-4 w-4 text-[#8B4513]" />
             </div>
-            <h4 className="text-sm font-bold text-slate-200">Initializing AI Vision Pipeline...</h4>
-            <p className="text-xs text-slate-400 mt-1">Loading WebAssembly Hand Landmark Model</p>
+            <h4 className="text-sm font-serif font-bold italic text-[#1C1C1C]">Loading Vision Pipeline...</h4>
+            <p className="text-xs text-[#1C1C1C]/60 mt-1 font-mono">WASM Hand Landmarker v2</p>
           </div>
         )}
 
         {/* State 4: Camera Active but No Hand Detected prompt */}
         {isCameraActive && !cameraError && !isLoadingAI && !hasHands && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-slate-950/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-800 text-xs text-slate-300 flex items-center gap-2.5 shadow-xl animate-fade-in">
-            <Hand className="h-4 w-4 text-cyan-400 animate-bounce" />
-            <span>Show your hand to the camera to begin</span>
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-[#F9F7F2] px-4 py-2 border border-[#1C1C1C] text-xs text-[#1C1C1C] flex items-center gap-2.5 shadow-md animate-fade-in">
+            <Hand className="h-4 w-4 text-[#8B4513]" />
+            <span className="font-medium tracking-wide uppercase text-[11px]">Position Hand Within Frame</span>
           </div>
         )}
 
@@ -237,30 +317,28 @@ export const CameraView: React.FC<CameraViewProps> = ({
         {isCameraActive && hasHands && (
           <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
             {/* Detected Gesture Badge */}
-            <div className="bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 shadow-xl flex items-center gap-3">
+            <div className="bg-[#F9F7F2] px-3.5 py-2 border border-[#1C1C1C] shadow-md flex items-center gap-3">
               <div>
-                <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block">
-                  Detected Gesture
+                <span className="text-[9px] uppercase font-mono tracking-widest text-[#1C1C1C]/60 block">
+                  ACTIVE POSE
                 </span>
-                <span className="text-xs font-bold text-cyan-300">
+                <span className="text-xs font-serif font-bold italic text-[#8B4513]">
                   {gestureResult?.gesture !== 'NONE'
                     ? gestureResult?.gesture?.replace(/_/g, ' ')
-                    : 'Searching Gesture...'}
+                    : 'Awaiting Gesture...'}
                 </span>
               </div>
 
               {settings.showConfidence && gestureResult && (
-                <div className="border-l border-slate-800 pl-3">
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block">
-                    Confidence
+                <div className="border-l border-[#1C1C1C]/20 pl-3">
+                  <span className="text-[9px] uppercase font-mono tracking-widest text-[#1C1C1C]/60 block">
+                    CONFIDENCE
                   </span>
                   <span
                     className={`text-xs font-mono font-bold ${
                       gestureResult.confidence >= 0.85
-                        ? 'text-emerald-400'
-                        : gestureResult.confidence >= 0.7
-                        ? 'text-cyan-400'
-                        : 'text-amber-400'
+                        ? 'text-[#8B4513]'
+                        : 'text-[#1C1C1C]'
                     }`}
                   >
                     {Math.round(gestureResult.confidence * 100)}%
@@ -268,13 +346,13 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 </div>
               )}
 
-              <div className="border-l border-slate-800 pl-3">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block">
-                  Tracking
+              <div className="border-l border-[#1C1C1C]/20 pl-3">
+                <span className="text-[9px] uppercase font-mono tracking-widest text-[#1C1C1C]/60 block">
+                  STATUS
                 </span>
                 <span
-                  className={`text-xs font-semibold ${
-                    isStable ? 'text-emerald-400' : 'text-slate-300'
+                  className={`text-xs font-semibold uppercase tracking-wider ${
+                    isStable ? 'text-[#8B4513]' : 'text-[#1C1C1C]/70'
                   }`}
                 >
                   {isStable ? 'Stable' : 'Calibrating'}
@@ -283,30 +361,31 @@ export const CameraView: React.FC<CameraViewProps> = ({
             </div>
 
             {/* Hand count pill */}
-            <div className="bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300">
+            <div className="bg-[#F9F7F2] px-3 py-1.5 border border-[#1C1C1C] text-[10px] font-mono uppercase tracking-wider text-[#1C1C1C]">
               {detectedHands.length === 1
                 ? `${detectedHands[0].handedness} Hand`
-                : `${detectedHands.length} Hands Detected`}
+                : `${detectedHands.length} Hands`}
             </div>
           </div>
         )}
       </div>
 
       {/* Footer Privacy Banner */}
-      <div className="relative z-20 flex items-center justify-between border-t border-slate-800/80 bg-slate-950/90 px-4 py-2 text-[11px] text-slate-400">
-        <div className="flex items-center gap-1.5 text-emerald-400">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          <span>Local On-Device Vision (Zero Video Recorded or Uploaded)</span>
+      <div className="relative z-20 flex items-center justify-between border-t border-[#1C1C1C]/15 bg-[#E5E1D8] px-4 py-2 text-[11px] text-[#1C1C1C]/70">
+        <div className="flex items-center gap-1.5">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#8B4513]" />
+          <span>Local On-Device Inference (Zero Media Transmitted)</span>
         </div>
 
         <button
           id="camera-stop-quick-btn"
           onClick={onToggleCamera}
-          className="text-slate-400 hover:text-rose-400 transition-colors"
+          className="text-xs uppercase tracking-wider font-semibold text-[#8B4513] hover:underline"
         >
-          {isCameraActive ? 'Stop Camera' : 'Start Camera'}
+          {isCameraActive ? 'Halt Feed' : 'Start Feed'}
         </button>
       </div>
     </div>
   );
 };
+

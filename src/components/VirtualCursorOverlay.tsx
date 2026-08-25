@@ -29,34 +29,35 @@ export const VirtualCursorOverlay: React.FC<VirtualCursorOverlayProps> = ({
         transform: 'translate(-50%, -50%)',
       }}
     >
-      {/* Outer Glow Ring */}
+      {/* Editorial Reticle */}
       <div
         className={`relative flex items-center justify-center transition-all duration-150 ${
           isPinching ? 'scale-75' : 'scale-100'
         }`}
       >
         <div
-          className={`h-9 w-9 rounded-full border-2 transition-colors ${
+          className={`h-9 w-9 rounded-full border transition-all ${
             isPinching
-              ? 'border-emerald-400 bg-emerald-500/30 shadow-[0_0_20px_rgba(52,211,153,0.8)]'
-              : 'border-cyan-400 bg-cyan-500/10 shadow-[0_0_15px_rgba(56,189,248,0.5)]'
-          } flex items-center justify-center backdrop-blur-sm`}
+              ? 'border-[#8B4513] bg-[#8B4513]/20 shadow-md ring-2 ring-[#8B4513]'
+              : 'border-[#1C1C1C] bg-[#1C1C1C]/10 shadow-sm'
+          } flex items-center justify-center backdrop-blur-xs`}
         >
           {/* Inner Reticle Core */}
           <div
-            className={`h-2.5 w-2.5 rounded-full ${
-              isPinching ? 'bg-emerald-300 scale-125' : 'bg-cyan-300'
+            className={`h-1.5 w-1.5 rounded-full ${
+              isPinching ? 'bg-[#8B4513] scale-150' : 'bg-[#1C1C1C]'
             }`}
           />
         </div>
 
         {/* Dynamic Pinch Label */}
         {isPinching && (
-          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-emerald-950/90 border border-emerald-500/50 px-1.5 py-0.5 text-[9px] font-mono font-bold text-emerald-300">
-            PINCH CLICK
+          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1C1C1C] border border-[#1C1C1C] px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase text-[#F9F7F2]">
+            PINCH
           </div>
         )}
       </div>
     </div>
   );
 };
+

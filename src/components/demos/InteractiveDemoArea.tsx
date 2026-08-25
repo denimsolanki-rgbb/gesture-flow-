@@ -64,79 +64,78 @@ export const InteractiveDemoArea: React.FC<InteractiveDemoAreaProps> = ({
   return (
     <div id="interactive-showcase" className="space-y-4">
       {/* Top Demo Selector Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-2.5 rounded-2xl border border-slate-800 backdrop-blur-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#EFECE6] p-2 border border-[#1C1C1C] shadow-sm">
         <div className="flex items-center gap-1.5 overflow-x-auto max-w-full">
           <button
             id="tab-demo-media"
             onClick={() => handleTabClick('media')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap border ${
               activeTab === 'media'
-                ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'text-[#1C1C1C]/70 hover:text-[#1C1C1C] border-transparent hover:border-[#1C1C1C]/30 bg-[#F9F7F2]'
             }`}
           >
-            <Music className="h-4 w-4" />
-            Media Player
+            <Music className="h-3.5 w-3.5" />
+            Media Studio
           </button>
 
           <button
             id="tab-demo-presentation"
             onClick={() => handleTabClick('presentation')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap border ${
               activeTab === 'presentation'
-                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-purple-500/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'text-[#1C1C1C]/70 hover:text-[#1C1C1C] border-transparent hover:border-[#1C1C1C]/30 bg-[#F9F7F2]'
             }`}
           >
-            <Presentation className="h-4 w-4" />
-            Slide Deck
+            <Presentation className="h-3.5 w-3.5" />
+            Slides Deck
           </button>
 
           <button
             id="tab-demo-gallery"
             onClick={() => handleTabClick('gallery')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap border ${
               activeTab === 'gallery'
-                ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-lg shadow-teal-500/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'text-[#1C1C1C]/70 hover:text-[#1C1C1C] border-transparent hover:border-[#1C1C1C]/30 bg-[#F9F7F2]'
             }`}
           >
-            <ImageIcon className="h-4 w-4" />
-            Image Zoomer
+            <ImageIcon className="h-3.5 w-3.5" />
+            Image Canvas
           </button>
 
           <button
             id="tab-demo-mouse"
             onClick={() => handleTabClick('virtual_mouse')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap border ${
               activeTab === 'virtual_mouse'
-                ? 'bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg shadow-emerald-500/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'text-[#1C1C1C]/70 hover:text-[#1C1C1C] border-transparent hover:border-[#1C1C1C]/30 bg-[#F9F7F2]'
             }`}
           >
-            <MousePointer className="h-4 w-4" />
-            Virtual Air-Mouse
+            <MousePointer className="h-3.5 w-3.5" />
+            Air Cursor
           </button>
 
           <button
             id="tab-demo-feed"
             onClick={() => handleTabClick('feed')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap border ${
               activeTab === 'feed'
-                ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-pink-500/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'text-[#1C1C1C]/70 hover:text-[#1C1C1C] border-transparent hover:border-[#1C1C1C]/30 bg-[#F9F7F2]'
             }`}
           >
-            <FileText className="h-4 w-4" />
-            Scroll Feed
+            <FileText className="h-3.5 w-3.5" />
+            Editorial Feed
           </button>
         </div>
 
         {/* Mode Tag */}
-        <div className="flex items-center gap-2 text-xs text-slate-400 pl-2">
-          <Layers className="h-3.5 w-3.5 text-cyan-400" />
-          <span className="hidden sm:inline">Active Control Mode:</span>
-          <span className="font-mono font-bold text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/60">
+        <div className="flex items-center gap-2 text-xs text-[#1C1C1C]/70 pl-2">
+          <span className="hidden sm:inline uppercase text-[10px] tracking-wider font-semibold">Active Engine:</span>
+          <span className="font-mono text-xs font-bold text-[#8B4513] bg-[#F9F7F2] px-2 py-0.5 border border-[#1C1C1C]/20">
             {activeMode}
           </span>
         </div>
@@ -172,3 +171,4 @@ export const InteractiveDemoArea: React.FC<InteractiveDemoAreaProps> = ({
     </div>
   );
 };
+

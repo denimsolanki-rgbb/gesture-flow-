@@ -21,31 +21,31 @@ interface GalleryDemoProps {
 const GALLERY_IMAGES = [
   {
     id: 1,
-    title: 'Nebula Observatory',
-    location: 'Atacama Desert, Chile',
+    title: 'Monolithic Structure',
+    location: 'Atacama Plateau, Chile',
     src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
-    tags: ['Astrophotography', 'Spatial', 'Deep Sky'],
+    tags: ['Architecture', 'Landscape', 'Topography'],
   },
   {
     id: 2,
-    title: 'Cyberpunk Metropolis',
-    location: 'Neo-Tokyo, Japan',
+    title: 'Brutalist Perspectives',
+    location: 'Tokyo, Japan',
     src: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
-    tags: ['Architecture', 'Neon', 'Urban'],
+    tags: ['Urbanism', 'Geometry', 'Grid'],
   },
   {
     id: 3,
-    title: 'Bioluminescent Shoreline',
+    title: 'Coastline Contours',
     location: 'Vaadhoo Island, Maldives',
     src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80',
-    tags: ['Nature', 'Bioluminescence', 'Ocean'],
+    tags: ['Organic', 'Water', 'Texture'],
   },
   {
     id: 4,
-    title: 'Nordic Aurora Borealis',
+    title: 'Nordic Horizon',
     location: 'Tromsø, Norway',
     src: 'https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=1000&q=80',
-    tags: ['Aurora', 'Arctic', 'Atmosphere'],
+    tags: ['Atmosphere', 'Arctic', 'Silence'],
   },
 ];
 
@@ -110,28 +110,28 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
   return (
     <div
       id="gallery-demo"
-      className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/85 backdrop-blur-xl shadow-2xl p-6 transition-all"
+      className="relative overflow-hidden border border-[#1C1C1C] bg-[#EFECE6] shadow-sm p-6 transition-all"
     >
       {/* Header controls */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-[#1C1C1C]/15">
         <div className="flex items-center gap-2">
-          <Compass className="h-4 w-4 text-cyan-400" />
-          <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider">
-            Gesture Photo Explorer
+          <Compass className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[10px] font-mono font-bold text-[#8B4513] uppercase tracking-widest">
+            PLATE 0{currentIdx + 1} — VISUAL ARCHIVE
           </span>
         </div>
 
         {/* Zoom Level Indicator */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-slate-950/70 border border-slate-800 px-3 py-1 rounded-xl text-xs font-mono text-cyan-300">
-            <ZoomIn className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Zoom: {zoomLevel}%</span>
+          <div className="flex items-center gap-1.5 bg-[#F9F7F2] border border-[#1C1C1C]/20 px-3 py-0.5 text-xs font-mono text-[#1C1C1C]">
+            <ZoomIn className="h-3.5 w-3.5 text-[#8B4513]" />
+            <span>SCALE: {zoomLevel}%</span>
           </div>
 
           <button
             id="gallery-zoom-reset"
             onClick={() => onZoomChange(100)}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors"
+            className="p-1 bg-[#F9F7F2] border border-[#1C1C1C]/20 hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] transition-colors"
             title="Reset Zoom to 100%"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
       </div>
 
       {/* Main Image Stage Container */}
-      <div className="relative my-4 h-64 md:h-72 w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+      <div className="relative my-4 h-64 md:h-72 w-full overflow-hidden bg-[#F9F7F2] border border-[#1C1C1C] flex items-center justify-center">
         {/* The Scalable Image */}
         <div
           className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
@@ -150,21 +150,21 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
             src={currentImage.src}
             alt={currentImage.title}
             referrerPolicy="no-referrer"
-            className={`w-full h-full object-cover transition-all duration-500 ${getFilterStyle()}`}
+            className={`w-full h-full object-cover grayscale contrast-125 transition-all duration-500 ${getFilterStyle()}`}
           />
         </div>
 
         {/* Overlay Badges */}
-        <div className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-800 text-xs">
-          <p className="font-semibold text-slate-100">{currentImage.title}</p>
-          <p className="text-[11px] text-slate-400">{currentImage.location}</p>
+        <div className="absolute top-3 left-3 bg-[#F9F7F2]/95 px-3 py-1.5 border border-[#1C1C1C] text-xs">
+          <p className="font-serif font-bold italic text-sm text-[#1C1C1C]">{currentImage.title}</p>
+          <p className="text-[10px] uppercase font-mono tracking-wider text-[#1C1C1C]/70">{currentImage.location}</p>
         </div>
 
         <div className="absolute bottom-3 right-3 flex items-center gap-1">
           {currentImage.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="text-[10px] font-mono bg-slate-950/80 backdrop-blur-md text-cyan-300 px-2 py-0.5 rounded-md border border-slate-800"
+              className="text-[10px] font-mono uppercase bg-[#1C1C1C] text-[#F9F7F2] px-2 py-0.5"
             >
               #{tag}
             </span>
@@ -175,7 +175,7 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
         <button
           id="gallery-prev-overlay"
           onClick={() => setCurrentIdx((prev) => (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length)}
-          className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/70 hover:bg-slate-900 text-white backdrop-blur border border-slate-700/60 transition-all hover:scale-110"
+          className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-[#F9F7F2] hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] border border-[#1C1C1C] transition-all"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -183,7 +183,7 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
         <button
           id="gallery-next-overlay"
           onClick={() => setCurrentIdx((prev) => (prev + 1) % GALLERY_IMAGES.length)}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-950/70 hover:bg-slate-900 text-white backdrop-blur border border-slate-700/60 transition-all hover:scale-110"
+          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-[#F9F7F2] hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] border border-[#1C1C1C] transition-all"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -198,17 +198,17 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
               key={img.id}
               id={`gallery-thumb-${i}`}
               onClick={() => setCurrentIdx(i)}
-              className={`h-10 w-14 rounded-lg overflow-hidden border transition-all ${
+              className={`h-10 w-14 overflow-hidden border transition-all ${
                 i === currentIdx
-                  ? 'border-cyan-400 ring-2 ring-cyan-500/40 scale-105'
-                  : 'border-slate-800 opacity-60 hover:opacity-100'
+                  ? 'border-[#1C1C1C] ring-2 ring-[#8B4513]'
+                  : 'border-[#1C1C1C]/30 opacity-60 hover:opacity-100'
               }`}
             >
               <img
                 src={img.src}
                 alt={img.title}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover grayscale"
               />
             </button>
           ))}
@@ -219,21 +219,21 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
           <button
             id="gallery-zoom-out-btn"
             onClick={() => onZoomChange(Math.max(60, zoomLevel - 20))}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/60 text-xs font-medium flex items-center gap-1"
+            className="px-2.5 py-1.5 bg-[#F9F7F2] hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] border border-[#1C1C1C]/20 text-xs font-mono font-medium flex items-center gap-1"
             title="Two-hand Move Together or Gesture Zoom Out"
           >
             <ZoomOut className="h-3.5 w-3.5" />
-            Zoom -
+            SCALE -
           </button>
 
           <button
             id="gallery-zoom-in-btn"
             onClick={() => onZoomChange(Math.min(220, zoomLevel + 20))}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/60 text-xs font-medium flex items-center gap-1"
+            className="px-2.5 py-1.5 bg-[#F9F7F2] hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] border border-[#1C1C1C]/20 text-xs font-mono font-medium flex items-center gap-1"
             title="Two-hand Move Apart or Gesture Zoom In"
           >
             <ZoomIn className="h-3.5 w-3.5" />
-            Zoom +
+            SCALE +
           </button>
 
           <button
@@ -241,14 +241,15 @@ export const GalleryDemo: React.FC<GalleryDemoProps> = ({
             onClick={() => {
               setActiveFilter((prev) => (prev === 'normal' ? 'cyber' : prev === 'cyber' ? 'warm' : 'normal'));
             }}
-            className="px-2.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-medium flex items-center gap-1"
+            className="px-2.5 py-1.5 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono font-medium flex items-center gap-1 uppercase"
             title="Pinch to cycle filters"
           >
             <Sliders className="h-3.5 w-3.5" />
-            Filter: {activeFilter}
+            TINT: {activeFilter}
           </button>
         </div>
       </div>
     </div>
   );
 };
+

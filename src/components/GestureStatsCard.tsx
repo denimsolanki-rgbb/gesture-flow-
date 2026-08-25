@@ -53,86 +53,87 @@ export const GestureStatsCard: React.FC<GestureStatsCardProps> = ({ stats }) => 
   return (
     <div
       id="gesture-stats-card"
-      className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/80 p-5 backdrop-blur-xl shadow-xl flex flex-col justify-between"
+      className="relative overflow-hidden border border-[#1C1C1C] bg-[#EFECE6] p-5 shadow-sm flex flex-col justify-between"
     >
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-[#1C1C1C]/15">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-cyan-400" />
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-            Real-Time Analytics
+          <BarChart3 className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513]">
+            FIG. 08 — SESSION TELEMETRY
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-          <Clock className="h-3.5 w-3.5 text-cyan-400" />
-          <span>{formatDuration(elapsedSec)}</span>
+        <div className="flex items-center gap-1.5 text-xs text-[#1C1C1C] font-mono bg-[#F9F7F2] px-2.5 py-0.5 border border-[#1C1C1C]/20">
+          <Clock className="h-3.5 w-3.5 text-[#8B4513]" />
+          <span>SESSION: {formatDuration(elapsedSec)}</span>
         </div>
       </div>
 
       {/* Grid of 4 Key Metric Tiles */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
         {/* Metric 1: Total Gestures */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Total Gestures</span>
+        <div className="p-3 bg-[#F9F7F2] border border-[#1C1C1C]/20">
+          <span className="text-[10px] font-mono uppercase text-[#1C1C1C]/60 block mb-0.5">Total Registered</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-slate-100 font-mono">
+            <span className="text-2xl font-black text-[#1C1C1C] font-mono">
               {stats.totalDetected}
             </span>
           </div>
-          <span className="text-[10px] text-cyan-400">Tracked in session</span>
+          <span className="text-[10px] font-mono uppercase text-[#8B4513]">Tracked gestures</span>
         </div>
 
         {/* Metric 2: Recognition Success Rate */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Success Rate</span>
+        <div className="p-3 bg-[#F9F7F2] border border-[#1C1C1C]/20">
+          <span className="text-[10px] font-mono uppercase text-[#1C1C1C]/60 block mb-0.5">Success Rate</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-emerald-400 font-mono">
+            <span className="text-2xl font-black text-[#1C1C1C] font-mono">
               {successRate}%
             </span>
           </div>
-          <span className="text-[10px] text-emerald-500">Confidence passed</span>
+          <span className="text-[10px] font-mono uppercase text-[#8B4513]">Confidence verified</span>
         </div>
 
         {/* Metric 3: Average Confidence */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Avg Confidence</span>
+        <div className="p-3 bg-[#F9F7F2] border border-[#1C1C1C]/20">
+          <span className="text-[10px] font-mono uppercase text-[#1C1C1C]/60 block mb-0.5">Avg Precision</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-cyan-400 font-mono">
+            <span className="text-2xl font-black text-[#1C1C1C] font-mono">
               {Math.round(stats.avgConfidence * 100)}%
             </span>
           </div>
-          <span className="text-[10px] text-cyan-500">Geometric match</span>
+          <span className="text-[10px] font-mono uppercase text-[#8B4513]">Geometric score</span>
         </div>
 
         {/* Metric 4: FPS & Latency */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">Vision Speed</span>
+        <div className="p-3 bg-[#F9F7F2] border border-[#1C1C1C]/20">
+          <span className="text-[10px] font-mono uppercase text-[#1C1C1C]/60 block mb-0.5">Pipeline Rate</span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-purple-400 font-mono">
+            <span className="text-2xl font-black text-[#1C1C1C] font-mono">
               {stats.currentFps}
             </span>
-            <span className="text-xs font-mono text-slate-400">FPS</span>
+            <span className="text-xs font-mono text-[#1C1C1C]/50">FPS</span>
           </div>
-          <span className="text-[10px] text-purple-400 font-mono">
-            ~{stats.cameraLatency || 18}ms latency
+          <span className="text-[10px] font-mono uppercase text-[#8B4513]">
+            ~{stats.cameraLatency || 18}ms delay
           </span>
         </div>
       </div>
 
       {/* Top Gesture Highlight */}
-      <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+      <div className="pt-3 border-t border-[#1C1C1C]/15 flex items-center justify-between text-xs">
         <div className="flex items-center gap-2">
-          <Award className="h-4 w-4 text-amber-400" />
-          <span className="text-slate-400">Most Used Gesture:</span>
+          <Award className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[11px] font-serif italic text-[#1C1C1C]/70">Predominant Pattern:</span>
         </div>
 
-        <div className="flex items-center gap-1.5 font-bold text-slate-200">
+        <div className="flex items-center gap-1.5 font-bold text-[#1C1C1C]">
           <span>{topGestureMeta?.emoji}</span>
-          <span>{topGestureMeta?.label || 'None'}</span>
-          <span className="text-slate-500 font-mono font-normal">({topCount}x)</span>
+          <span className="font-serif italic">{topGestureMeta?.label || 'None'}</span>
+          <span className="text-[#1C1C1C]/50 font-mono font-normal">({topCount}x)</span>
         </div>
       </div>
     </div>
   );
 };
+

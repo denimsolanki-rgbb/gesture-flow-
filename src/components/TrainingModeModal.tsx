@@ -69,14 +69,19 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
       setCompletedCount((c) => c + 1);
 
       setFeedback({
-        message: responseTime < 800 ? '⚡ Lightning Reflexes!' : '✨ Excellent Recognition!',
-        sub: `Accuracy: ${accuracy}% • Speed: ${responseTime}ms • Stability: Optimal`,
+        message: responseTime < 800 ? '⚡ Rapid Reflex Execution' : '✨ High Precision Match',
+        sub: `Accuracy: ${accuracy}% • Latency: ${responseTime}ms • Stability: Optimal`,
         speedMs: responseTime,
         accuracy,
       });
 
       try {
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+        confetti({
+          particleCount: 50,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ['#8B4513', '#1C1C1C', '#E5E1D8', '#C49A45'],
+        });
       } catch (e) {}
 
       // Advance after delay
@@ -91,31 +96,38 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
   return (
     <div
       id="training-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1C1C]/75 p-4 backdrop-blur-sm animate-fade-in"
     >
       <div
         id="training-modal"
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 p-6 shadow-2xl backdrop-blur-2xl"
+        className="relative w-full max-w-lg overflow-hidden border border-[#1C1C1C] bg-[#F9F7F2] text-[#1C1C1C] p-6 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div className="flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-amber-400" />
-            <h3 className="text-base font-bold text-slate-100">Gesture Training Dojo</h3>
+        <div className="flex items-center justify-between border-b border-[#1C1C1C]/20 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 bg-[#EFECE6] border border-[#1C1C1C]/20 text-[#8B4513]">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+            <div>
+              <span className="text-[9px] font-mono uppercase font-bold tracking-widest text-[#8B4513] block">
+                TRAINING LABORATORY
+              </span>
+              <h3 className="text-lg font-serif font-bold text-[#1C1C1C]">Spatial Gesture Practice</h3>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 text-xs font-mono text-amber-400 bg-amber-950/50 border border-amber-800 px-2 py-0.5 rounded-lg">
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1 text-[11px] font-mono font-bold text-[#8B4513] bg-[#EFECE6] border border-[#1C1C1C]/20 px-2 py-0.5">
               <Flame className="h-3.5 w-3.5" />
-              <span>Streak: {streak}</span>
+              <span>STREAK: {streak}</span>
             </div>
 
-            <div className="flex items-center gap-1 text-xs font-mono text-cyan-400 bg-cyan-950/50 border border-cyan-800 px-2 py-0.5 rounded-lg">
-              <Trophy className="h-3.5 w-3.5" />
-              <span>Score: {score}</span>
+            <div className="flex items-center gap-1 text-[11px] font-mono font-bold text-[#1C1C1C] bg-[#EFECE6] border border-[#1C1C1C]/20 px-2 py-0.5">
+              <Trophy className="h-3.5 w-3.5 text-[#8B4513]" />
+              <span>PTS: {score}</span>
             </div>
 
-            <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-white">
+            <button onClick={onClose} className="p-1 text-[#1C1C1C]/60 hover:text-[#1C1C1C]">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -123,29 +135,29 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
 
         {/* Prompt Card */}
         <div className="my-6 text-center space-y-4">
-          <div className="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col items-center">
-            <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold mb-2">
-              Action Challenge:
+          <div className="p-6 bg-[#EFECE6] border border-[#1C1C1C]/20 flex flex-col items-center">
+            <span className="text-[9px] font-mono uppercase tracking-widest text-[#8B4513] font-bold mb-2">
+              EXERCISE DRILL
             </span>
             <div className="text-6xl mb-2">{meta?.emoji}</div>
-            <h4 className="text-2xl font-black text-slate-100 mb-1">
+            <h4 className="text-2xl font-serif font-bold text-[#1C1C1C] mb-1">
               Perform: {meta?.label}
             </h4>
-            <p className="text-xs text-slate-400 max-w-xs">{meta?.description}</p>
+            <p className="text-xs font-serif italic text-[#1C1C1C]/75 max-w-xs">{meta?.description}</p>
           </div>
 
           {/* Feedback Splash */}
           {feedback ? (
-            <div className="p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 animate-scale-up">
-              <div className="text-sm font-bold">{feedback.message}</div>
-              <div className="text-xs text-emerald-400 font-mono mt-0.5">{feedback.sub}</div>
+            <div className="p-3.5 bg-[#E5E1D8] border border-[#8B4513] text-[#1C1C1C] animate-scale-up">
+              <div className="text-sm font-serif font-bold text-[#8B4513]">{feedback.message}</div>
+              <div className="text-[11px] font-mono mt-0.5 text-[#1C1C1C]/80">{feedback.sub}</div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-slate-400 flex items-center justify-center gap-2">
-              <Timer className="h-4 w-4 text-cyan-400 animate-spin" />
+            <div className="text-xs font-mono text-[#1C1C1C]/70 flex items-center justify-center gap-2">
+              <Timer className="h-4 w-4 text-[#8B4513] animate-spin" />
               <span>
-                Seeing:{' '}
-                <strong className="text-slate-200">
+                DETECTING:{' '}
+                <strong className="text-[#1C1C1C] font-bold">
                   {gestureResult?.gesture !== 'NONE' ? gestureResult?.gesture : 'Searching...'}
                 </strong>
                 {gestureResult?.confidence ? ` (${Math.round(gestureResult.confidence * 100)}%)` : ''}
@@ -155,7 +167,7 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-slate-800 pt-4">
+        <div className="flex items-center justify-between border-t border-[#1C1C1C]/20 pt-4">
           <button
             onClick={() => {
               setScore(0);
@@ -163,7 +175,7 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
               setCompletedCount(0);
               nextRound();
             }}
-            className="flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+            className="flex items-center gap-1 text-xs font-mono uppercase text-[#1C1C1C]/60 hover:text-[#8B4513] transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Score
@@ -171,9 +183,9 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
 
           <button
             onClick={nextRound}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
           >
-            Skip Gesture
+            Skip Pose
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -181,3 +193,4 @@ export const TrainingModeModal: React.FC<TrainingModeModalProps> = ({
     </div>
   );
 };
+

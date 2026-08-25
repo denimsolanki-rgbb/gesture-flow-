@@ -53,6 +53,12 @@ export interface DetectedHand {
   landmarks: Landmark[];
   handedness: 'Left' | 'Right';
   score: number;
+  boundingBox?: {
+    xMin: number;
+    yMin: number;
+    width: number;
+    height: number;
+  };
 }
 
 export interface GestureRecognitionResult {
@@ -101,6 +107,8 @@ export interface AppSettings {
   fpsDisplay: boolean;
   debugMode: boolean;
   actionNotification: boolean;
+  temporalSmoothing: boolean;
+  smoothingResponsiveness: number;
 }
 
 export interface GestureStats {

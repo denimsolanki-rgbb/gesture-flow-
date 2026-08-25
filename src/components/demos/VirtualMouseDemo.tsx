@@ -41,9 +41,9 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [cards, setCards] = useState<DraggableCard[]>([
-    { id: '1', title: 'Neural Core', icon: Zap, color: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40', x: 20, y: 30 },
-    { id: '2', title: 'Shield Matrix', icon: Shield, color: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40', x: 170, y: 30 },
-    { id: '3', title: 'Plasma Thruster', icon: Flame, color: 'bg-rose-500/20 text-rose-400 border-rose-500/40', x: 320, y: 30 },
+    { id: '1', title: 'Typography Matrix', icon: Zap, color: 'bg-[#F9F7F2] text-[#1C1C1C] border-[#1C1C1C]', x: 20, y: 30 },
+    { id: '2', title: 'Modular Grid', icon: Shield, color: 'bg-[#F9F7F2] text-[#1C1C1C] border-[#1C1C1C]', x: 180, y: 30 },
+    { id: '3', title: 'Plate Assembly', icon: Flame, color: 'bg-[#F9F7F2] text-[#1C1C1C] border-[#1C1C1C]', x: 330, y: 30 },
   ]);
 
   const [draggedCardId, setDraggedCardId] = useState<string | null>(null);
@@ -101,23 +101,23 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
     <div
       id="virtual-mouse-demo"
       ref={containerRef}
-      className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/85 backdrop-blur-xl shadow-2xl p-6 transition-all min-h-[360px]"
+      className="relative overflow-hidden border border-[#1C1C1C] bg-[#EFECE6] shadow-sm p-6 transition-all min-h-[360px]"
     >
       {/* Header bar */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-[#1C1C1C]/15">
         <div className="flex items-center gap-2">
-          <Crosshair className="h-4 w-4 text-emerald-400" />
-          <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
-            Air-Cursor Interactive Canvas
+          <Crosshair className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[10px] font-mono font-bold text-[#8B4513] uppercase tracking-widest">
+            FIG. 05 — AIR-CURSOR CALIBRATION
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-300">
-            Clicks: <span className="text-emerald-400 font-bold">{clickCount}</span>
+          <span className="text-xs font-mono bg-[#F9F7F2] px-2.5 py-0.5 border border-[#1C1C1C]/20 text-[#1C1C1C]">
+            CLICKS: <span className="text-[#8B4513] font-bold">{clickCount}</span>
           </span>
           {lastClickedElement && (
-            <span className="text-xs text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800 animate-pulse">
+            <span className="text-[10px] font-mono uppercase text-[#F9F7F2] bg-[#1C1C1C] px-2 py-0.5 border border-[#1C1C1C]">
               {lastClickedElement}
             </span>
           )}
@@ -127,37 +127,37 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
       {/* Interactive Controls Field */}
       <div className="my-5 grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Toggle Button Box */}
-        <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+        <div className="p-4 bg-[#F9F7F2] border border-[#1C1C1C]/20 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-200">Quantum Field Generator</span>
+            <span className="text-sm font-serif font-bold italic text-[#1C1C1C]">State Disconnect Relay</span>
             <button
               id="virtual-toggle-btn"
               onClick={() => {
                 setToggleState(!toggleState);
                 setClickCount((c) => c + 1);
               }}
-              className="text-cyan-400 hover:text-cyan-300 transition-colors"
+              className="text-[#1C1C1C] hover:text-[#8B4513] transition-colors"
             >
               {toggleState ? (
-                <ToggleRight className="h-8 w-8 text-emerald-400" />
+                <ToggleRight className="h-7 w-7 text-[#8B4513]" />
               ) : (
-                <ToggleLeft className="h-8 w-8 text-slate-500" />
+                <ToggleLeft className="h-7 w-7 text-[#1C1C1C]/40" />
               )}
             </button>
           </div>
-          <p className="text-xs text-slate-400">
-            Pinch in mid-air or trigger SELECT to flip state. Status:{' '}
-            <span className={toggleState ? 'text-emerald-400 font-semibold' : 'text-slate-500'}>
-              {toggleState ? 'ACTIVE (ONLINE)' : 'STANDBY'}
+          <p className="text-xs text-[#1C1C1C]/70 font-sans">
+            Pinch in mid-air or trigger SELECT to flip switch. Status:{' '}
+            <span className={toggleState ? 'text-[#8B4513] font-bold font-mono' : 'text-[#1C1C1C]/60 font-mono'}>
+              {toggleState ? 'ACTIVE' : 'STANDBY'}
             </span>
           </p>
         </div>
 
         {/* Spatial Slider Box */}
-        <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+        <div className="p-4 bg-[#F9F7F2] border border-[#1C1C1C]/20 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-200">Kinetic Sensitivity Flux</span>
-            <span className="text-xs font-mono font-bold text-cyan-400">{sliderVal}%</span>
+            <span className="text-sm font-serif font-bold italic text-[#1C1C1C]">Kinetic Sensitivity Flux</span>
+            <span className="text-xs font-mono font-bold text-[#8B4513]">{sliderVal}%</span>
           </div>
           <input
             id="virtual-slider"
@@ -166,9 +166,9 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
             max="100"
             value={sliderVal}
             onChange={(e) => setSliderVal(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+            className="w-full h-1.5 bg-[#E5E1D8] appearance-none cursor-pointer accent-[#8B4513]"
           />
-          <div className="flex justify-between text-[11px] text-slate-500">
+          <div className="flex justify-between text-[10px] font-mono uppercase text-[#1C1C1C]/50">
             <span>0 (Damped)</span>
             <span>50 (Standard)</span>
             <span>100 (Hyper)</span>
@@ -177,9 +177,9 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
       </div>
 
       {/* Floating Spatial Cards Area */}
-      <div className="relative h-40 w-full rounded-xl bg-slate-950/40 border border-dashed border-slate-800 p-2 overflow-hidden">
-        <span className="absolute top-2 right-2 text-[10px] text-slate-600 font-mono">
-          DRAGGABLE SPATIAL TILES
+      <div className="relative h-40 w-full bg-[#F9F7F2] border border-dashed border-[#1C1C1C]/30 p-2 overflow-hidden">
+        <span className="absolute top-2 right-2 text-[9px] text-[#1C1C1C]/40 font-mono uppercase tracking-widest">
+          DRAGGABLE EDITORIAL MODULES
         </span>
 
         {cards.map((card) => {
@@ -194,23 +194,24 @@ export const VirtualMouseDemo: React.FC<VirtualMouseDemoProps> = ({
                 left: `${card.x}px`,
                 top: `${card.y}px`,
               }}
-              className={`cursor-grab active:cursor-grabbing p-3 rounded-xl border ${card.color} shadow-lg backdrop-blur-md transition-shadow hover:scale-105 flex items-center gap-2 select-none`}
+              className={`cursor-grab active:cursor-grabbing p-2.5 border ${card.color} shadow-sm transition-shadow hover:shadow flex items-center gap-2 select-none`}
             >
-              <IconC className="h-4 w-4" />
-              <span className="text-xs font-bold whitespace-nowrap">{card.title}</span>
-              <Move className="h-3 w-3 opacity-60 ml-1" />
+              <IconC className="h-3.5 w-3.5 text-[#8B4513]" />
+              <span className="text-xs font-sans font-bold whitespace-nowrap">{card.title}</span>
+              <Move className="h-3 w-3 text-[#1C1C1C]/40 ml-1" />
             </div>
           );
         })}
       </div>
 
       {/* Footnote */}
-      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <div className="flex items-center gap-2">
-          <Hand className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Point with index finger to aim cursor • Pinch fingers to click / grab</span>
+      <div className="mt-4 pt-3 border-t border-[#1C1C1C]/15 flex items-center justify-between text-xs text-[#1C1C1C]/70">
+        <div className="flex items-center gap-2 text-[11px] font-sans">
+          <Hand className="h-3.5 w-3.5 text-[#8B4513]" />
+          <span>Point with index finger to aim cursor • Pinch thumb & index to click / drag elements</span>
         </div>
       </div>
     </div>
   );
 };
+

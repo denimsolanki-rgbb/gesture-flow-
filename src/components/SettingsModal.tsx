@@ -64,35 +64,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   return (
     <div
       id="settings-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1C1C]/75 p-4 backdrop-blur-sm animate-fade-in"
     >
       <div
         id="settings-modal"
-        className="relative flex h-[90vh] max-h-[750px] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 shadow-2xl backdrop-blur-2xl"
+        className="relative flex h-[90vh] max-h-[750px] w-full max-w-4xl flex-col overflow-hidden border border-[#1C1C1C] bg-[#F9F7F2] text-[#1C1C1C] shadow-2xl"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[#1C1C1C]/20 px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+            <div className="p-2 bg-[#EFECE6] border border-[#1C1C1C]/20 text-[#8B4513]">
               <SlidersHorizontal className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-100">GestureFlow Settings</h2>
-              <p className="text-xs text-slate-400">Configure computer vision thresholds & custom gesture bindings</p>
+              <span className="text-[9px] font-mono uppercase font-bold tracking-widest text-[#8B4513] block">
+                SYSTEM CONFIGURATION
+              </span>
+              <h2 className="text-lg font-serif font-bold text-[#1C1C1C]">Gesture Engine Preferences</h2>
             </div>
           </div>
 
           <button
             id="close-settings-btn"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-2 text-[#1C1C1C]/60 hover:text-[#1C1C1C] hover:bg-[#EFECE6] border border-transparent hover:border-[#1C1C1C]/20 transition-colors"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-800 bg-slate-950/50 px-6 overflow-x-auto">
+        <div className="flex border-b border-[#1C1C1C]/15 bg-[#EFECE6]/50 px-6 overflow-x-auto">
           {[
             { id: 'mappings', label: 'Gesture Mapping', icon: Layers },
             { id: 'recognition', label: 'Recognition & Tuning', icon: Sliders },
@@ -106,13 +108,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 key={tab.id}
                 id={`settings-tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`flex items-center gap-2 border-b-2 px-4 py-3 text-[11px] font-mono uppercase font-bold whitespace-nowrap transition-colors ${
                   activeTab === tab.id
-                    ? 'border-cyan-400 text-cyan-400 bg-slate-900/40'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-[#8B4513] text-[#8B4513] bg-[#F9F7F2]'
+                    : 'border-transparent text-[#1C1C1C]/60 hover:text-[#1C1C1C]'
                 }`}
               >
-                <IconC className="h-4 w-4" />
+                <IconC className="h-3.5 w-3.5" />
                 {tab.label}
               </button>
             );
@@ -124,14 +126,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {/* TAB 1: GESTURE MAPPINGS */}
           {activeTab === 'mappings' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 p-3 rounded-2xl border border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#EFECE6] p-3.5 border border-[#1C1C1C]/20">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-300">Configuring Mode:</span>
+                  <span className="text-xs font-serif font-bold text-[#1C1C1C]">Active Mode:</span>
                   <select
                     id="settings-mapping-mode-select"
                     value={selectedMode}
                     onChange={(e) => setSelectedMode(e.target.value as ControlMode)}
-                    className="bg-slate-900 border border-slate-700 text-xs font-bold text-cyan-300 rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-500"
+                    className="bg-[#F9F7F2] border border-[#1C1C1C]/30 text-xs font-mono font-bold text-[#8B4513] px-3 py-1.5 focus:outline-none focus:border-[#8B4513]"
                   >
                     <option value="NAVIGATION">Navigation Mode</option>
                     <option value="MEDIA">Media Mode</option>
@@ -150,7 +152,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     };
                     onUpdateMappings(updated);
                   }}
-                  className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-400 transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-mono uppercase text-[#1C1C1C]/70 hover:text-[#8B4513] transition-colors"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Reset {selectedMode} Defaults
@@ -158,22 +160,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
 
               {/* Table of Gestures to Actions */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/40 overflow-hidden">
-                <div className="grid grid-cols-12 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  <div className="col-span-6">Gesture</div>
-                  <div className="col-span-6">Assigned Action</div>
+              <div className="border border-[#1C1C1C]/20 bg-[#F9F7F2] overflow-hidden">
+                <div className="grid grid-cols-12 bg-[#EFECE6] px-4 py-2.5 text-[10px] font-mono font-bold text-[#1C1C1C]/70 uppercase tracking-widest border-b border-[#1C1C1C]/15">
+                  <div className="col-span-6">Gesture Vector</div>
+                  <div className="col-span-6">Assigned System Binding</div>
                 </div>
 
-                <div className="divide-y divide-slate-800/60 max-h-96 overflow-y-auto">
+                <div className="divide-y divide-[#1C1C1C]/10 max-h-96 overflow-y-auto">
                   {GESTURE_METAS.map((g) => {
                     const currentAssigned = mappings[selectedMode]?.[g.type] || 'NONE';
                     return (
-                      <div key={g.type} className="grid grid-cols-12 items-center px-4 py-2.5 hover:bg-slate-900/40 transition-colors">
+                      <div key={g.type} className="grid grid-cols-12 items-center px-4 py-2.5 hover:bg-[#EFECE6]/50 transition-colors">
                         <div className="col-span-6 flex items-center gap-2.5">
                           <span className="text-xl flex-shrink-0">{g.emoji}</span>
                           <div>
-                            <span className="text-xs font-bold text-slate-200">{g.label}</span>
-                            <p className="text-[11px] text-slate-400 line-clamp-1">{g.description}</p>
+                            <span className="text-xs font-serif font-bold text-[#1C1C1C]">{g.label}</span>
+                            <p className="text-[11px] font-serif italic text-[#1C1C1C]/60 line-clamp-1">{g.description}</p>
                           </div>
                         </div>
 
@@ -182,7 +184,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             id={`mapping-select-${g.type}`}
                             value={currentAssigned}
                             onChange={(e) => handleMappingChange(g.type, e.target.value as ActionType)}
-                            className="w-full bg-slate-900 border border-slate-800 text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-500"
+                            className="w-full bg-[#F9F7F2] border border-[#1C1C1C]/30 text-xs font-mono text-[#1C1C1C] px-3 py-1.5 focus:outline-none focus:border-[#8B4513]"
                           >
                             {ACTION_METAS.map((a) => (
                               <option key={a.type} value={a.type}>
@@ -203,8 +205,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {activeTab === 'recognition' && (
             <div className="space-y-5">
               {/* Sensitivity Levels */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-2">
+                <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513] block">
                   Gesture Sensitivity
                 </label>
                 <div className="grid grid-cols-3 gap-3 pt-1">
@@ -212,28 +214,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <button
                       key={level}
                       onClick={() => onUpdateSettings({ sensitivity: level })}
-                      className={`p-3 rounded-xl border text-xs font-bold transition-all text-center ${
+                      className={`p-3 border text-xs font-mono font-bold uppercase transition-all text-center ${
                         settings.sensitivity === level
-                          ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300 shadow-md shadow-cyan-500/10'
-                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#1C1C1C] border-[#1C1C1C] text-[#F9F7F2] shadow-sm'
+                          : 'bg-[#F9F7F2] border-[#1C1C1C]/20 text-[#1C1C1C] hover:bg-[#E5E1D8]'
                       }`}
                     >
                       {level}
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs font-serif italic text-[#1C1C1C]/70">
                   Higher sensitivity triggers gestures faster with lower stability requirements.
                 </p>
               </div>
 
               {/* Confidence Threshold */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513]">
                     Confidence Threshold
                   </label>
-                  <span className="text-xs font-mono font-bold text-cyan-400">
+                  <span className="text-xs font-mono font-bold text-[#1C1C1C]">
                     {Math.round(settings.confidenceThreshold * 100)}%
                   </span>
                 </div>
@@ -244,22 +246,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   step="0.05"
                   value={settings.confidenceThreshold}
                   onChange={(e) => onUpdateSettings({ confidenceThreshold: Number(e.target.value) })}
-                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                  className="w-full h-1.5 bg-[#E5E1D8] appearance-none cursor-pointer accent-[#8B4513]"
                 />
-                <div className="flex justify-between text-[11px] text-slate-500">
+                <div className="flex justify-between text-[10px] font-mono text-[#1C1C1C]/60 uppercase">
                   <span>55% (Permissive)</span>
-                  <span>75% (Recommended)</span>
+                  <span>75% (Standard)</span>
                   <span>95% (Strict)</span>
                 </div>
               </div>
 
               {/* Cooldown Duration */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513]">
                     Gesture Cooldown & Debounce
                   </label>
-                  <span className="text-xs font-mono font-bold text-cyan-400">
+                  <span className="text-xs font-mono font-bold text-[#1C1C1C]">
                     {settings.cooldownMs} ms
                   </span>
                 </div>
@@ -270,20 +272,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   step="50"
                   value={settings.cooldownMs}
                   onChange={(e) => onUpdateSettings({ cooldownMs: Number(e.target.value) })}
-                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                  className="w-full h-1.5 bg-[#E5E1D8] appearance-none cursor-pointer accent-[#8B4513]"
                 />
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs font-serif italic text-[#1C1C1C]/70">
                   Prevents repeated rapid triggers when holding a gesture.
                 </p>
               </div>
 
               {/* Stability Threshold */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8B4513]">
                     Gesture Stability Hold Time
                   </label>
-                  <span className="text-xs font-mono font-bold text-cyan-400">
+                  <span className="text-xs font-mono font-bold text-[#1C1C1C]">
                     {settings.stabilityThresholdMs} ms
                   </span>
                 </div>
@@ -294,10 +296,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   step="25"
                   value={settings.stabilityThresholdMs}
                   onChange={(e) => onUpdateSettings({ stabilityThresholdMs: Number(e.target.value) })}
-                  className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                  className="w-full h-1.5 bg-[#E5E1D8] appearance-none cursor-pointer accent-[#8B4513]"
                 />
-                <p className="text-[11px] text-slate-400">
-                  Time hand must remain in steady pose before triggering action.
+                <p className="text-xs font-serif italic text-[#1C1C1C]/70">
+                  Duration hand pose must remain static before registering execution.
                 </p>
               </div>
             </div>
@@ -306,72 +308,115 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {/* TAB 3: CAMERA & VISION */}
           {activeTab === 'camera' && (
             <div className="space-y-4">
-              {/* Toggle Items */}
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Mirror Camera Preview</h4>
-                    <p className="text-[11px] text-slate-400">Inverts horizontal video feed for natural mirror movement</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Mirror Camera Preview</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Inverts horizontal video feed for natural mirror movement</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ mirrorCamera: !settings.mirrorCamera })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.mirrorCamera
-                        ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.mirrorCamera ? 'ENABLED' : 'DISABLED'}
                   </button>
                 </div>
 
-                <div className="border-t border-slate-800/80 pt-3 flex items-center justify-between">
+                <div className="border-t border-[#1C1C1C]/15 pt-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Show Hand Skeleton Landmarks</h4>
-                    <p className="text-[11px] text-slate-400">Renders 21-point glowing coordinate mesh over detected hands</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Show Hand Skeleton Landmarks</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Renders 21-point coordinate skeleton mesh over detected hands</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ showLandmarks: !settings.showLandmarks })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.showLandmarks
-                        ? 'bg-purple-500/20 text-purple-400 border-purple-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.showLandmarks ? 'ENABLED' : 'DISABLED'}
                   </button>
                 </div>
 
-                <div className="border-t border-slate-800/80 pt-3 flex items-center justify-between">
+                <div className="border-t border-[#1C1C1C]/15 pt-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Dynamic Temporal Smoothing (1-Euro)</h4>
+                      <p className="text-xs font-serif italic text-[#1C1C1C]/70">
+                        Adaptive velocity-aware temporal filtering to eliminate micro-jitter and skeleton flickering
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => onUpdateSettings({ temporalSmoothing: !settings.temporalSmoothing })}
+                      className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
+                        settings.temporalSmoothing
+                          ? 'bg-[#8B4513] text-[#F9F7F2] border-[#8B4513]'
+                          : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
+                      }`}
+                    >
+                      {settings.temporalSmoothing ? 'ACTIVE' : 'RAW FEED'}
+                    </button>
+                  </div>
+
+                  {settings.temporalSmoothing && (
+                    <div className="pt-2 pl-3 border-l-2 border-[#8B4513] space-y-1">
+                      <div className="flex justify-between text-[11px] font-mono">
+                        <span className="text-[#1C1C1C]/80">Filter Dynamic Responsiveness</span>
+                        <span className="font-bold text-[#8B4513]">{Math.round(settings.smoothingResponsiveness * 100)}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0.1"
+                        max="1.0"
+                        step="0.05"
+                        value={settings.smoothingResponsiveness}
+                        onChange={(e) => onUpdateSettings({ smoothingResponsiveness: Number(e.target.value) })}
+                        className="w-full h-1.5 bg-[#E5E1D8] appearance-none cursor-pointer accent-[#8B4513]"
+                      />
+                      <div className="flex justify-between text-[9px] font-mono text-[#1C1C1C]/60 uppercase">
+                        <span>Maximum Stability</span>
+                        <span>Balanced (Recommended)</span>
+                        <span>Ultra-High Velocity</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t border-[#1C1C1C]/15 pt-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Enable Two-Hand Bimanual Gestures</h4>
-                    <p className="text-[11px] text-slate-400">Recognizes simultaneous double palms, double fists, and wrist distance zoom</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Enable Two-Hand Bimanual Gestures</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Recognizes simultaneous double palms, double fists, and wrist distance zoom</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ enableTwoHand: !settings.enableTwoHand })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.enableTwoHand
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.enableTwoHand ? 'ENABLED' : 'DISABLED'}
                   </button>
                 </div>
 
-                <div className="border-t border-slate-800/80 pt-3 flex items-center justify-between">
+                <div className="border-t border-[#1C1C1C]/15 pt-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Processing Quality / Delegation</h4>
-                    <p className="text-[11px] text-slate-400">Balances inference FPS and resolution on lower-powered devices</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Processing Delegation Mode</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Balances inference FPS and resolution</p>
                   </div>
                   <select
                     value={settings.processingQuality}
                     onChange={(e) => onUpdateSettings({ processingQuality: e.target.value as 'low' | 'medium' | 'high' })}
-                    className="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-2.5 py-1"
+                    className="bg-[#F9F7F2] border border-[#1C1C1C]/30 text-xs font-mono text-[#1C1C1C] px-2.5 py-1"
                   >
-                    <option value="high">High (GPU 60fps)</option>
-                    <option value="medium">Balanced</option>
-                    <option value="low">Battery Saver (CPU)</option>
+                    <option value="high">High Precision (60 FPS)</option>
+                    <option value="medium">Balanced Standard</option>
+                    <option value="low">Battery Conserving</option>
                   </select>
                 </div>
               </div>
@@ -381,52 +426,52 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {/* TAB 4: INTERFACE & THEME */}
           {activeTab === 'interface' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Web Audio Sound Feedback</h4>
-                    <p className="text-[11px] text-slate-400">Synthesizes pleasant blips and chimes upon gesture execution</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Web Audio Acoustic Feedback</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Synthesizes tactile chimes upon gesture actuation</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ soundFeedback: !settings.soundFeedback })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.soundFeedback
-                        ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.soundFeedback ? 'ON' : 'MUTED'}
                   </button>
                 </div>
 
-                <div className="border-t border-slate-800/80 pt-3 flex items-center justify-between">
+                <div className="border-t border-[#1C1C1C]/15 pt-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Floating HUD Action Notification</h4>
-                    <p className="text-[11px] text-slate-400">Shows floating animated badge when action triggers</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Floating Toast Dispatch Notification</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Displays bottom-right HUD confirmation badge</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ actionNotification: !settings.actionNotification })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.actionNotification
-                        ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.actionNotification ? 'SHOW' : 'HIDE'}
                   </button>
                 </div>
 
-                <div className="border-t border-slate-800/80 pt-3 flex items-center justify-between">
+                <div className="border-t border-[#1C1C1C]/15 pt-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">Reduced Motion Mode</h4>
-                    <p className="text-[11px] text-slate-400">Disables non-essential continuous CSS and particle animations</p>
+                    <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Reduced Motion Mode</h4>
+                    <p className="text-xs font-serif italic text-[#1C1C1C]/70">Disables non-essential motion transitions</p>
                   </div>
                   <button
                     onClick={() => onUpdateSettings({ reducedMotion: !settings.reducedMotion })}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold border transition-colors ${
+                    className={`px-3 py-1 text-xs font-mono font-bold uppercase border transition-colors ${
                       settings.reducedMotion
-                        ? 'bg-purple-500/20 text-purple-400 border-purple-500/40'
-                        : 'bg-slate-900 text-slate-400 border-slate-800'
+                        ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                        : 'bg-[#F9F7F2] text-[#1C1C1C]/70 border-[#1C1C1C]/20'
                     }`}
                   >
                     {settings.reducedMotion ? 'ENABLED' : 'DISABLED'}
@@ -439,25 +484,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {/* TAB 5: PRIVACY & STORAGE */}
           {activeTab === 'privacy' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
-                <div className="flex items-center gap-2 text-emerald-400">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 space-y-3">
+                <div className="flex items-center gap-2 text-[#8B4513]">
                   <Shield className="h-5 w-5" />
-                  <h4 className="text-sm font-bold">Privacy & Data Guarantee</h4>
+                  <h4 className="text-sm font-serif font-bold text-[#1C1C1C]">Privacy & Data Integrity Guarantee</h4>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  GestureFlow executes all machine-learning inference directly in your browser using client-side WebAssembly.
-                  Video feeds and camera frames are <strong>never recorded, stored, or transmitted</strong> to any external cloud servers.
+                <p className="text-xs font-serif italic text-[#1C1C1C]/80 leading-relaxed">
+                  GestureFlow executes all machine-learning inference directly in your browser client via WebAssembly.
+                  Video streams and individual optical frames are <strong>never recorded, stored, or transmitted</strong> over network connections.
                 </p>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Your custom mappings and sensitivity configurations are stored safely in your browser's private LocalStorage.
+                <p className="text-xs font-serif text-[#1C1C1C]/70 leading-relaxed">
+                  Your custom mappings and sensitivity configurations are stored strictly within your browser's private LocalStorage.
                 </p>
               </div>
 
               {/* Reset All Settings Button */}
-              <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-900/40 flex items-center justify-between">
+              <div className="p-4 bg-[#EFECE6] border border-[#1C1C1C]/20 flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-rose-300">Reset All Settings & Mappings</h4>
-                  <p className="text-[11px] text-slate-400">Restore factory defaults and wipe stored preferences</p>
+                  <h4 className="text-xs font-serif font-bold text-[#1C1C1C]">Reset All Preferences & Bindings</h4>
+                  <p className="text-xs font-serif italic text-[#1C1C1C]/60">Restore factory defaults and clear stored cache</p>
                 </div>
 
                 {showResetConfirm ? (
@@ -467,13 +512,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         onResetSettings();
                         setShowResetConfirm(false);
                       }}
-                      className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl transition-colors"
+                      className="px-3 py-1.5 bg-[#8B4513] hover:bg-[#1C1C1C] text-[#F9F7F2] text-xs font-mono font-bold uppercase transition-colors"
                     >
-                      Confirm Reset
+                      Confirm Wipe
                     </button>
                     <button
                       onClick={() => setShowResetConfirm(false)}
-                      className="px-3 py-1.5 bg-slate-800 text-slate-300 text-xs rounded-xl"
+                      className="px-3 py-1.5 bg-[#E5E1D8] text-[#1C1C1C] text-xs font-mono uppercase"
                     >
                       Cancel
                     </button>
@@ -481,7 +526,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 ) : (
                   <button
                     onClick={() => setShowResetConfirm(true)}
-                    className="px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl transition-colors"
+                    className="px-3.5 py-1.5 bg-[#F9F7F2] hover:bg-[#E5E1D8] border border-[#1C1C1C]/30 text-[#1C1C1C] text-xs font-mono uppercase font-bold transition-colors"
                   >
                     Reset Defaults
                   </button>
@@ -492,11 +537,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-end border-t border-slate-800 px-6 py-3.5 bg-slate-950/60">
+        <div className="flex items-center justify-end border-t border-[#1C1C1C]/20 px-6 py-3.5 bg-[#EFECE6]/40">
           <button
             id="done-settings-btn"
             onClick={onClose}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold shadow-lg shadow-cyan-500/25 hover:brightness-110 active:scale-95 transition-all"
+            className="flex items-center gap-2 px-6 py-2 bg-[#1C1C1C] hover:bg-[#8B4513] text-[#F9F7F2] text-xs font-mono uppercase font-bold tracking-wider shadow-md active:scale-95 transition-all"
           >
             <Check className="h-4 w-4" />
             Done
@@ -506,3 +551,4 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     </div>
   );
 };
+

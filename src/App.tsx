@@ -13,7 +13,7 @@ import {
 import { DEFAULT_SETTINGS, DEFAULT_GESTURE_MAPPINGS, GESTURE_METAS, ACTION_METAS } from './utils/constants';
 import { playSound } from './utils/audioFeedback';
 import { GestureEngine } from './utils/gestureEngine';
-import { initHandLandmarker, detectHandsFromVideo } from './utils/handTracker';
+import { initHandLandmarker, detectHandsFromVideo, generateSimulatedHand } from './utils/handTracker';
 import { Header } from './components/Header';
 import { CameraView } from './components/CameraView';
 import { CurrentGestureCard } from './components/CurrentGestureCard';
@@ -237,6 +237,12 @@ export default function App() {
       isConfident: true,
     });
 
+    // If camera is inactive or no hands in view, provide synthetic 21-joint landmarks for immediate canvas feedback
+    if (!isCameraActive || detectedHands.length === 0) {
+      const syntheticHand = generateSimulatedHand(simulatedGesture, 'Right');
+      setDetectedHands([syntheticHand]);
+    }
+
     if (mappedAction !== 'NONE' && isGestureControlActive) {
       dispatchAction(mappedAction, simulatedGesture, 0.96);
     }
@@ -272,17 +278,35 @@ export default function App() {
         stream.getTracks().forEach((t) => t.stop());
       }
 
-      const constraints: MediaStreamConstraints = {
-        video: {
-          deviceId: deviceId ? { exact: deviceId } : undefined,
-          width: { ideal: settings.processingQuality === 'low' ? 640 : 1280 },
-          height: { ideal: settings.processingQuality === 'low' ? 480 : 720 },
-          facingMode: 'user',
-        },
-        audio: false,
-      };
+      let stream: MediaStream;
 
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      try {
+        const constraints: MediaStreamConstraints = {
+          video: {
+            deviceId: deviceId ? { exact: deviceId } : undefined,
+            width: { ideal: settings.processingQuality === 'low' ? 640 : 1280 },
+            height: { ideal: settings.processingQuality === 'low' ? 480 : 720 },
+            facingMode: 'user',
+          },
+          audio: false,
+        };
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (firstErr: any) {
+        // If constraint error or exact deviceId failed, attempt standard fallback
+        if (
+          firstErr.name === 'OverconstrainedError' ||
+          firstErr.name === 'ConstraintNotSatisfiedError' ||
+          (deviceId && firstErr.name !== 'NotAllowedError')
+        ) {
+          console.warn('Falling back to standard camera constraints:', firstErr);
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user' },
+            audio: false,
+          });
+        } else {
+          throw firstErr;
+        }
+      }
 
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -295,12 +319,24 @@ export default function App() {
       await refreshCameras();
     } catch (err: any) {
       console.error('Camera access error:', err);
-      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        setCameraError('Camera permission was denied. Allow camera access in your browser settings and try again.');
-      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        setCameraError('No camera detected on this device.');
-      } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
-        setCameraError('Your camera may be in use by another application.');
+      const errMsg = err?.message?.toLowerCase() || '';
+      const errName = err?.name || '';
+
+      if (
+        errName === 'NotAllowedError' ||
+        errName === 'PermissionDeniedError' ||
+        errMsg.includes('permission denied')
+      ) {
+        const isSystem = errMsg.includes('system') || errName === 'NotAllowedError';
+        setCameraError(
+          isSystem
+            ? 'Camera access was blocked by system permissions or browser security. Please grant camera access in your OS Settings (Mac/Windows) and browser URL bar, or use the Virtual Gesture Simulator below.'
+            : 'Camera permission was denied. Allow camera access in your browser settings and try again.'
+        );
+      } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+        setCameraError('No camera detected on this device. You can use the Virtual Simulator or keyboard shortcuts.');
+      } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
+        setCameraError('Your camera may be in use by another application. Close other video apps and retry.');
       } else {
         setCameraError('Failed to initialize camera. Please verify device permissions and try again.');
       }
@@ -351,7 +387,10 @@ export default function App() {
 
       if (isCameraActive && video && video.readyState >= 2 && landmarker) {
         const now = performance.now();
-        const hands = detectHandsFromVideo(landmarker, video, now);
+        const hands = detectHandsFromVideo(landmarker, video, now, {
+          enabled: settings.temporalSmoothing,
+          responsiveness: settings.smoothingResponsiveness,
+        });
 
         setDetectedHands(hands);
 
@@ -476,7 +515,7 @@ export default function App() {
   return (
     <div
       id="gestureflow-app"
-      className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-white font-sans antialiased flex flex-col justify-between"
+      className="min-h-screen bg-[#F9F7F2] text-[#1C1C1C] selection:bg-[#8B4513] selection:text-[#F9F7F2] font-serif antialiased flex flex-col justify-between"
     >
       {/* 1. Header Navigation Bar */}
       <Header
@@ -512,14 +551,14 @@ export default function App() {
 
       {/* Emergency Stop Lock Banner */}
       {isEmergencyStopped && (
-        <div className="bg-rose-600/90 border-b border-rose-500 px-4 py-2.5 text-center text-xs font-bold text-white flex items-center justify-center gap-3 animate-pulse">
-          <span>⚠️ EMERGENCY STOP ACTIVE — Gesture recognition actions are halted.</span>
+        <div className="bg-[#8B4513] border-b border-[#1C1C1C] px-4 py-2.5 text-center text-xs font-mono font-bold uppercase text-[#F9F7F2] flex items-center justify-center gap-3">
+          <span>⚠️ EMERGENCY HALT ACTIVE — Spatial gesture execution suspended.</span>
           <button
             onClick={() => {
               setIsEmergencyStopped(false);
               setIsGestureControlActive(true);
             }}
-            className="bg-white text-rose-700 px-3 py-1 rounded-lg text-xs font-black hover:bg-rose-50 transition-colors"
+            className="bg-[#F9F7F2] text-[#1C1C1C] px-3 py-1 text-xs font-mono font-bold uppercase hover:bg-[#EFECE6] transition-colors"
           >
             Resume Control
           </button>
@@ -554,6 +593,8 @@ export default function App() {
                 setSelectedDeviceId(devId);
                 startCamera(devId);
               }}
+              onOpenSimulator={() => setIsDebugOpen(true)}
+              onOpenShortcuts={() => setIsShortcutsOpen(true)}
             />
           </div>
 

@@ -18,10 +18,10 @@ const ARTICLES = [
   {
     id: 1,
     category: 'Computer Vision',
-    title: 'Transforming Optical Sensors into Touchless Neural Keyboards',
+    title: 'Transforming Optical Sensors into Touchless Spatial Interfaces',
     readTime: '4 min read',
     snippet:
-      'Recent breakthroughs in browser WebAssembly compilation and lightweight 3D coordinate estimation permit sub-millisecond pipeline latency on everyday webcams without dedicated depth hardware.',
+      'Recent breakthroughs in browser WebAssembly compilation and lightweight coordinate estimation permit sub-millisecond pipeline latency on everyday webcams without dedicated hardware.',
     tag: 'CV Models',
   },
   {
@@ -49,7 +49,7 @@ const ARTICLES = [
     readTime: '7 min read',
     snippet:
       'By allowing custom confidence ranges, adaptive joint angle calibration, and multi-mode fallbacks, computer vision interfaces unlock digital access for users with mobility limitations.',
-    tag: 'Accessibility',
+    tag: 'Ergonomics',
   },
 ];
 
@@ -69,14 +69,14 @@ export const ScrollFeedDemo: React.FC<ScrollFeedDemoProps> = ({ lastAction }) =>
   return (
     <div
       id="scroll-feed-demo"
-      className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/85 backdrop-blur-xl shadow-2xl p-6 transition-all"
+      className="relative overflow-hidden border border-[#1C1C1C] bg-[#EFECE6] shadow-sm p-6 transition-all"
     >
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-[#1C1C1C]/15">
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-purple-400" />
-          <span className="text-xs font-semibold text-purple-400 uppercase tracking-wider">
-            Scrollable Neural Feed
+          <FileText className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[10px] font-mono font-bold text-[#8B4513] uppercase tracking-widest">
+            FIG. 06 — EDITORIAL DISPATCHES
           </span>
         </div>
 
@@ -84,7 +84,7 @@ export const ScrollFeedDemo: React.FC<ScrollFeedDemoProps> = ({ lastAction }) =>
           <button
             id="scroll-up-btn"
             onClick={() => scrollContainerRef.current?.scrollBy({ top: -140, behavior: 'smooth' })}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+            className="p-1.5 bg-[#F9F7F2] border border-[#1C1C1C]/20 hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] transition-colors"
             title="Gesture: Point Up or Swipe Up"
           >
             <ArrowUp className="h-3.5 w-3.5" />
@@ -92,7 +92,7 @@ export const ScrollFeedDemo: React.FC<ScrollFeedDemoProps> = ({ lastAction }) =>
           <button
             id="scroll-down-btn"
             onClick={() => scrollContainerRef.current?.scrollBy({ top: 140, behavior: 'smooth' })}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+            className="p-1.5 bg-[#F9F7F2] border border-[#1C1C1C]/20 hover:bg-[#1C1C1C] hover:text-[#F9F7F2] text-[#1C1C1C] transition-colors"
             title="Gesture: Point Down or Swipe Down"
           >
             <ArrowDown className="h-3.5 w-3.5" />
@@ -109,22 +109,22 @@ export const ScrollFeedDemo: React.FC<ScrollFeedDemoProps> = ({ lastAction }) =>
         {ARTICLES.map((art) => (
           <div
             key={art.id}
-            className="p-4 rounded-xl bg-slate-950/50 border border-slate-800/80 hover:border-purple-500/40 transition-all hover:bg-slate-950/80"
+            className="p-4 bg-[#F9F7F2] border border-[#1C1C1C]/20 hover:border-[#1C1C1C]/60 transition-all"
           >
-            <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
-              <span className="font-mono text-purple-400 font-semibold">{art.category}</span>
+            <div className="flex items-center justify-between text-[10px] text-[#1C1C1C]/60 mb-1.5 font-mono uppercase">
+              <span className="text-[#8B4513] font-bold">{art.category}</span>
               <span>{art.readTime}</span>
             </div>
-            <h4 className="text-sm font-bold text-slate-100 mb-1">{art.title}</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">{art.snippet}</p>
+            <h4 className="text-base font-serif font-bold italic text-[#1C1C1C] mb-1 leading-snug">{art.title}</h4>
+            <p className="text-xs text-[#1C1C1C]/70 leading-relaxed font-sans">{art.snippet}</p>
 
-            <div className="mt-3 pt-2 border-t border-slate-900 flex items-center justify-between text-[11px] text-slate-500">
-              <span className="bg-purple-950/40 text-purple-300 px-2 py-0.5 rounded border border-purple-900/50 font-mono">
+            <div className="mt-3 pt-2 border-t border-[#1C1C1C]/10 flex items-center justify-between text-[11px] text-[#1C1C1C]/60">
+              <span className="bg-[#EFECE6] text-[#1C1C1C] px-2 py-0.5 border border-[#1C1C1C]/20 font-mono text-[10px] uppercase">
                 {art.tag}
               </span>
               <div className="flex items-center gap-2">
-                <Bookmark className="h-3.5 w-3.5 hover:text-slate-300 cursor-pointer" />
-                <Share2 className="h-3.5 w-3.5 hover:text-slate-300 cursor-pointer" />
+                <Bookmark className="h-3.5 w-3.5 text-[#1C1C1C]/60 hover:text-[#1C1C1C] cursor-pointer" />
+                <Share2 className="h-3.5 w-3.5 text-[#1C1C1C]/60 hover:text-[#1C1C1C] cursor-pointer" />
               </div>
             </div>
           </div>
@@ -132,9 +132,10 @@ export const ScrollFeedDemo: React.FC<ScrollFeedDemoProps> = ({ lastAction }) =>
       </div>
 
       {/* Footer */}
-      <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <span>☝️ Point Up to scroll up • 👇 Point Down to scroll down</span>
+      <div className="pt-3 border-t border-[#1C1C1C]/15 flex items-center justify-between text-xs text-[#1C1C1C]/70 font-sans">
+        <span className="text-[11px]">☝️ Point Up to scroll up • 👇 Point Down to scroll down</span>
       </div>
     </div>
   );
 };
+

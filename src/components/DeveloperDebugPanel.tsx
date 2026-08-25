@@ -35,74 +35,74 @@ export const DeveloperDebugPanel: React.FC<DeveloperDebugPanelProps> = ({
   return (
     <div
       id="dev-debug-panel"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-700/80 bg-slate-950/95 backdrop-blur-2xl shadow-2xl transition-all duration-300"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#1C1C1C] bg-[#1C1C1C] text-[#F9F7F2] shadow-2xl transition-all duration-300"
     >
       {/* Header bar / Toggle */}
       <div
         onClick={onToggle}
-        className="flex cursor-pointer items-center justify-between px-6 py-2.5 bg-slate-900/90 border-b border-slate-800 hover:bg-slate-800/80 transition-colors"
+        className="flex cursor-pointer items-center justify-between px-6 py-2.5 bg-[#1C1C1C] border-b border-[#F9F7F2]/15 hover:bg-[#2A2A2A] transition-colors"
       >
         <div className="flex items-center gap-2">
-          <Bug className="h-4 w-4 text-emerald-400" />
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">
-            Developer Vision Debug & Simulation Console
+          <Bug className="h-4 w-4 text-[#8B4513]" />
+          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#F9F7F2]">
+            APPENDIX — VISION DEBUG & TELEMETRY TERMINAL
           </span>
-          <span className="text-[10px] font-mono bg-emerald-950 border border-emerald-800 text-emerald-400 px-2 py-0.5 rounded-full">
-            {detectedHands.length} Hands Active
+          <span className="text-[10px] font-mono bg-[#8B4513] text-[#F9F7F2] px-2 py-0.5 border border-[#8B4513]">
+            {detectedHands.length} HANDS ACTIVE
           </span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
-          <span>FPS: <strong className="text-cyan-400">{fps}</strong></span>
-          <span>Gesture: <strong className="text-purple-400">{gestureResult?.gesture || 'NONE'}</strong></span>
-          {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+        <div className="flex items-center gap-3 text-[11px] font-mono text-[#F9F7F2]/70">
+          <span>FPS: <strong className="text-[#F9F7F2] font-bold">{fps}</strong></span>
+          <span>GESTURE: <strong className="text-[#8B4513] font-bold">{gestureResult?.gesture || 'NONE'}</strong></span>
+          {isOpen ? <ChevronDown className="h-4 w-4 text-[#F9F7F2]" /> : <ChevronUp className="h-4 w-4 text-[#F9F7F2]" />}
         </div>
       </div>
 
       {/* Expanded Content Drawer */}
       {isOpen && (
-        <div className="p-6 space-y-4 max-h-72 overflow-y-auto">
+        <div className="p-6 space-y-4 max-h-72 overflow-y-auto bg-[#1C1C1C]">
           {/* Sub Navigation */}
-          <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+          <div className="flex items-center gap-2 border-b border-[#F9F7F2]/15 pb-2">
             <button
               onClick={() => setActiveSubTab('simulation')}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors ${
+              className={`px-3 py-1 text-[10px] font-mono uppercase font-bold transition-colors ${
                 activeSubTab === 'simulation'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#F9F7F2] text-[#1C1C1C]'
+                  : 'text-[#F9F7F2]/60 hover:text-[#F9F7F2]'
               }`}
             >
-              🎮 Manual Gesture Simulator (No-Camera Testing)
+              Manual Gesture Dispatcher
             </button>
 
             <button
               onClick={() => setActiveSubTab('diagnostics')}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors ${
+              className={`px-3 py-1 text-[10px] font-mono uppercase font-bold transition-colors ${
                 activeSubTab === 'diagnostics'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#F9F7F2] text-[#1C1C1C]'
+                  : 'text-[#F9F7F2]/60 hover:text-[#F9F7F2]'
               }`}
             >
-              📊 Pipeline Telemetry
+              Pipeline Diagnostics
             </button>
 
             <button
               onClick={() => setActiveSubTab('landmarks')}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors ${
+              className={`px-3 py-1 text-[10px] font-mono uppercase font-bold transition-colors ${
                 activeSubTab === 'landmarks'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#F9F7F2] text-[#1C1C1C]'
+                  : 'text-[#F9F7F2]/60 hover:text-[#F9F7F2]'
               }`}
             >
-              📍 21-Landmark Coordinate Array
+              Landmark Matrix
             </button>
           </div>
 
           {/* TAB 1: GESTURE SIMULATOR BUTTONS */}
           {activeSubTab === 'simulation' && (
             <div className="space-y-2">
-              <p className="text-xs text-slate-400">
-                Click any gesture button below to dispatch a simulated spatial gesture event directly into the gesture classification engine:
+              <p className="text-xs font-serif italic text-[#F9F7F2]/70">
+                Dispatch simulated gestural vectors directly into the classification engine:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 pt-1">
                 {GESTURE_METAS.map((g) => (
@@ -110,10 +110,10 @@ export const DeveloperDebugPanel: React.FC<DeveloperDebugPanelProps> = ({
                     key={g.type}
                     id={`simulate-btn-${g.type}`}
                     onClick={() => onSimulateGesture(g.type)}
-                    className="flex items-center gap-2 p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 text-xs font-mono transition-all hover:scale-105 active:scale-95"
+                    className="flex items-center gap-2 p-2 bg-[#262626] hover:bg-[#F9F7F2] hover:text-[#1C1C1C] border border-[#F9F7F2]/20 text-xs font-mono transition-all text-[#F9F7F2]"
                   >
                     <span>{g.emoji}</span>
-                    <span className="truncate text-slate-200">{g.label}</span>
+                    <span className="truncate uppercase font-bold text-[10px]">{g.label}</span>
                   </button>
                 ))}
               </div>
@@ -123,32 +123,32 @@ export const DeveloperDebugPanel: React.FC<DeveloperDebugPanelProps> = ({
           {/* TAB 2: PIPELINE TELEMETRY */}
           {activeSubTab === 'diagnostics' && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                <span className="text-slate-400 block mb-1">Classifier Confidence:</span>
-                <span className="text-lg font-bold text-cyan-400">
+              <div className="p-3 bg-[#262626] border border-[#F9F7F2]/20">
+                <span className="text-[#F9F7F2]/60 block mb-1 text-[10px] uppercase">Classifier Precision:</span>
+                <span className="text-lg font-bold text-[#F9F7F2]">
                   {gestureResult ? `${Math.round(gestureResult.confidence * 100)}%` : '0%'}
                 </span>
-                <p className="text-[10px] text-slate-500 mt-1">Raw: {gestureResult?.rawConfidence?.toFixed(3)}</p>
+                <p className="text-[10px] text-[#F9F7F2]/50 mt-1">Raw Float: {gestureResult?.rawConfidence?.toFixed(3)}</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                <span className="text-slate-400 block mb-1">Virtual Air-Cursor Normal:</span>
-                <span className="text-xs font-bold text-emerald-400">
+              <div className="p-3 bg-[#262626] border border-[#F9F7F2]/20">
+                <span className="text-[#F9F7F2]/60 block mb-1 text-[10px] uppercase">Air-Cursor Normalized:</span>
+                <span className="text-xs font-bold text-[#8B4513]">
                   {gestureResult?.cursorPos
                     ? `X: ${gestureResult.cursorPos.x.toFixed(3)} | Y: ${gestureResult.cursorPos.y.toFixed(3)}`
-                    : 'Awaiting hand tracking'}
+                    : 'Awaiting tracking'}
                 </span>
-                <p className="text-[10px] text-slate-500 mt-1">
+                <p className="text-[10px] text-[#F9F7F2]/50 mt-1">
                   Pinch Gap: {gestureResult?.pinchDistance?.toFixed(3) || 'N/A'}
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                <span className="text-slate-400 block mb-1">Stability Accumulator:</span>
-                <span className="text-lg font-bold text-purple-400">
+              <div className="p-3 bg-[#262626] border border-[#F9F7F2]/20">
+                <span className="text-[#F9F7F2]/60 block mb-1 text-[10px] uppercase">Stability Margin:</span>
+                <span className="text-lg font-bold text-[#F9F7F2]">
                   {gestureResult?.stability ? `${Math.round(gestureResult.stability * 100)}%` : '0%'}
                 </span>
-                <p className="text-[10px] text-slate-500 mt-1">
+                <p className="text-[10px] text-[#F9F7F2]/50 mt-1">
                   Confident: {gestureResult?.isConfident ? 'YES' : 'NO'}
                 </p>
               </div>
@@ -157,20 +157,20 @@ export const DeveloperDebugPanel: React.FC<DeveloperDebugPanelProps> = ({
 
           {/* TAB 3: LANDMARK COORDINATES */}
           {activeSubTab === 'landmarks' && (
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px] max-h-48 overflow-y-auto">
+            <div className="p-3 bg-[#262626] border border-[#F9F7F2]/20 font-mono text-[11px] max-h-48 overflow-y-auto">
               {detectedHands.length > 0 ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {detectedHands[0].landmarks.map((lm, idx) => (
-                    <div key={idx} className="p-1 rounded bg-slate-950 border border-slate-800/60">
-                      <span className="text-cyan-400 font-bold">LM #{idx}: </span>
-                      <span className="text-slate-300">
+                    <div key={idx} className="p-1 bg-[#1C1C1C] border border-[#F9F7F2]/10">
+                      <span className="text-[#8B4513] font-bold">LM #{idx}: </span>
+                      <span className="text-[#F9F7F2]/80">
                         x: {lm.x.toFixed(2)} y: {lm.y.toFixed(2)} z: {(lm.z || 0).toFixed(2)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-slate-500">No active hand landmarks detected in camera feed.</p>
+                <p className="text-[#F9F7F2]/50 font-serif italic">No active hand landmarks detected in camera feed.</p>
               )}
             </div>
           )}
@@ -179,3 +179,4 @@ export const DeveloperDebugPanel: React.FC<DeveloperDebugPanelProps> = ({
     </div>
   );
 };
+

@@ -64,104 +64,113 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       id="app-header"
-      className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl px-4 lg:px-8 py-3.5 transition-all"
+      className="sticky top-0 z-40 w-full border-b border-[#1C1C1C] bg-[#F9F7F2]/95 backdrop-blur-md transition-all font-sans"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        {/* Logo and Brand Name */}
+      {/* Top Editorial Masthead Metadata Line */}
+      <div className="border-b border-[#1C1C1C]/10 px-4 lg:px-8 py-1.5 flex items-center justify-between text-[10px] tracking-[0.25em] uppercase text-[#1C1C1C]/60">
+        <div className="flex items-center gap-2">
+          <span>VOL. 01 / ISSUE 2026</span>
+          <span className="opacity-40">•</span>
+          <span className="hidden sm:inline">TOUCHLESS SPATIAL INTERACTION</span>
+        </div>
         <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 shadow-lg shadow-cyan-500/25">
-            <Sparkles className="h-5 w-5 text-white animate-pulse" />
-            <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 opacity-30 blur-sm" />
+          <span className="hidden md:inline font-mono">LATENCY: ~16MS</span>
+          <span className="hidden md:inline opacity-40">•</span>
+          <span>WASM ON-DEVICE VISION</span>
+        </div>
+      </div>
+
+      {/* Main Masthead & Navigation Bar */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 lg:px-8 py-3.5">
+        {/* Brand Masthead */}
+        <div className="flex items-center gap-4">
+          <div className="h-10 w-10 border border-[#1C1C1C] bg-[#E5E1D8] flex items-center justify-center relative">
+            <div className="absolute inset-1 border border-[#1C1C1C]/20" />
+            <span className="text-xs font-mono font-bold text-[#8B4513]">GF</span>
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black tracking-tight text-white flex items-center gap-1.5">
+            <div className="flex items-baseline gap-2.5">
+              <h1 className="text-2xl sm:text-3xl font-bold italic tracking-tight font-serif text-[#1C1C1C]">
                 GestureFlow
-                <span className="text-[10px] uppercase font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
-                  AI Vision
-                </span>
               </h1>
+              <span className="text-[9px] uppercase tracking-[0.2em] font-sans font-semibold text-[#8B4513] border-b border-[#8B4513]/40 pb-0.5">
+                AI Vision
+              </span>
             </div>
-            <p className="text-xs text-slate-400 hidden sm:block">
-              Control your digital world with your hands
+            <p className="text-[11px] text-[#1C1C1C]/60 hidden sm:block tracking-wide">
+              An Architectural Hand-Tracking & Spatial Control Engine
             </p>
           </div>
         </div>
 
-        {/* Center: Live Status Indicator */}
-        <div className="hidden md:flex items-center gap-3 bg-slate-900/90 px-3.5 py-1.5 rounded-full border border-slate-800 shadow-inner">
+        {/* Center: Curated Status & Mode Strip */}
+        <div className="hidden lg:flex items-center gap-3 bg-[#EFECE6] px-4 py-1.5 border border-[#1C1C1C]/15 shadow-sm">
           <div className="flex items-center gap-2">
             <span
-              className={`relative flex h-2.5 w-2.5 rounded-full ${
+              className={`h-2 w-2 rounded-full ${
                 isEmergencyStopped
-                  ? 'bg-rose-500'
+                  ? 'bg-rose-600'
                   : isGestureControlActive && isCameraActive
-                  ? 'bg-emerald-400'
-                  : 'bg-amber-400'
+                  ? 'bg-[#8B4513]'
+                  : 'bg-[#1C1C1C]/40'
               }`}
-            >
-              {(isGestureControlActive && isCameraActive && !isEmergencyStopped) && (
-                <span className="absolute -inset-1 rounded-full bg-emerald-400/40 animate-ping" />
-              )}
-            </span>
-
-            <span className="text-xs font-semibold tracking-wide text-slate-200">
+            />
+            <span className="text-xs font-medium uppercase tracking-wider text-[#1C1C1C]">
               {isEmergencyStopped
-                ? 'EMERGENCY STOPPED'
+                ? 'EMERGENCY HALTED'
                 : isGestureControlActive && isCameraActive
-                ? '● Gesture Control Active'
+                ? 'CONTROL ACTIVE'
                 : isCameraActive
-                ? '○ Gesture Control Paused'
-                : '○ Camera Offline'}
+                ? 'CONTROL PAUSED'
+                : 'CAMERA OFFLINE'}
             </span>
           </div>
 
-          <span className="text-slate-600">|</span>
+          <span className="text-[#1C1C1C]/20">|</span>
 
           {/* Mode Selector */}
           <div className="flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 text-cyan-400" />
+            <span className="text-[10px] uppercase tracking-widest text-[#1C1C1C]/60 font-semibold">MODE:</span>
             <select
               id="header-mode-select"
               value={activeMode}
               onChange={(e) => onModeChange(e.target.value as ControlMode)}
-              className="bg-transparent text-xs font-semibold text-cyan-300 focus:outline-none cursor-pointer pr-1"
+              className="bg-transparent text-xs font-bold text-[#8B4513] focus:outline-none cursor-pointer uppercase tracking-wider font-sans border-b border-[#8B4513]/40 pb-0.5"
             >
-              <option value="NAVIGATION" className="bg-slate-900 text-slate-100">Navigation Mode</option>
-              <option value="MEDIA" className="bg-slate-900 text-slate-100">Media Mode</option>
-              <option value="PRESENTATION" className="bg-slate-900 text-slate-100">Presentation Mode</option>
-              <option value="VIRTUAL_MOUSE" className="bg-slate-900 text-slate-100">Virtual Mouse</option>
-              <option value="CUSTOM" className="bg-slate-900 text-slate-100">Custom Mode</option>
+              <option value="NAVIGATION" className="bg-[#F9F7F2] text-[#1C1C1C]">Navigation</option>
+              <option value="MEDIA" className="bg-[#F9F7F2] text-[#1C1C1C]">Media Suite</option>
+              <option value="PRESENTATION" className="bg-[#F9F7F2] text-[#1C1C1C]">Presentation</option>
+              <option value="VIRTUAL_MOUSE" className="bg-[#F9F7F2] text-[#1C1C1C]">Air Mouse</option>
+              <option value="CUSTOM" className="bg-[#F9F7F2] text-[#1C1C1C]">Custom Bindings</option>
             </select>
           </div>
 
           {fps > 0 && (
             <>
-              <span className="text-slate-600">|</span>
-              <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1">
-                <Activity className="h-3 w-3 text-cyan-400" />
+              <span className="text-[#1C1C1C]/20">|</span>
+              <span className="text-[10px] font-mono text-[#1C1C1C]/70">
                 {fps} FPS
               </span>
             </>
           )}
         </div>
 
-        {/* Right Action Tools */}
+        {/* Right Editorial Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Gesture Toggle Button */}
+          {/* Gesture Toggle */}
           <button
             id="toggle-gesture-btn"
             onClick={onToggleGestureControl}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border transition-all ${
               isGestureControlActive
-                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
-                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                ? 'bg-[#1C1C1C] text-[#F9F7F2] border-[#1C1C1C]'
+                : 'bg-transparent text-[#1C1C1C]/60 border-[#1C1C1C]/20 hover:border-[#1C1C1C] hover:text-[#1C1C1C]'
             }`}
             title="Toggle Gesture Recognition (Hotkey: G)"
           >
-            <Power className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Gesture:</span>
+            <Power className="h-3 w-3" />
+            <span className="hidden sm:inline">GESTURE:</span>
             <span>{isGestureControlActive ? 'ON' : 'OFF'}</span>
           </button>
 
@@ -169,38 +178,38 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="toggle-camera-btn"
             onClick={onToggleCamera}
-            className={`p-2 rounded-xl border text-xs font-medium transition-all ${
+            className={`p-2 border text-xs transition-all ${
               isCameraActive
-                ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/20'
-                : 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:bg-rose-500/20'
+                ? 'bg-[#8B4513] text-[#F9F7F2] border-[#8B4513]'
+                : 'bg-transparent text-[#1C1C1C] border-[#1C1C1C]/30 hover:border-[#1C1C1C]'
             }`}
             title="Toggle Camera (Hotkey: C)"
           >
             {isCameraActive ? <Camera className="h-4 w-4" /> : <CameraOff className="h-4 w-4" />}
           </button>
 
-          {/* Emergency Stop Button */}
+          {/* Emergency Stop */}
           <button
             id="emergency-stop-btn"
             onClick={onEmergencyStop}
-            className={`p-2 rounded-xl border text-xs font-medium transition-all ${
+            className={`p-2 border text-xs transition-all ${
               isEmergencyStopped
-                ? 'bg-rose-600 text-white border-rose-500 shadow-lg shadow-rose-600/30 animate-bounce'
-                : 'bg-slate-900 text-rose-400 border-slate-800 hover:bg-rose-950/40 hover:border-rose-800'
+                ? 'bg-rose-700 text-white border-rose-700'
+                : 'bg-transparent text-rose-800 border-rose-800/40 hover:bg-rose-50 hover:border-rose-800'
             }`}
             title="Emergency Stop (Gesture: Two Fists)"
           >
             <AlertOctagon className="h-4 w-4" />
           </button>
 
-          {/* Training Mode */}
+          {/* Training Practice */}
           <button
             id="open-training-btn"
             onClick={onOpenTraining}
-            className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 text-xs font-medium transition-all"
+            className="hidden md:flex items-center gap-1 px-3 py-1.5 bg-[#EFECE6] text-[#1C1C1C] hover:bg-[#E5E1D8] border border-[#1C1C1C]/20 text-xs font-semibold uppercase tracking-wider transition-all"
             title="Interactive Gesture Training Dojo"
           >
-            <GraduationCap className="h-3.5 w-3.5 text-amber-400" />
+            <GraduationCap className="h-3.5 w-3.5 text-[#8B4513]" />
             <span>Practice</span>
           </button>
 
@@ -208,10 +217,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="open-calibration-btn"
             onClick={onOpenCalibration}
-            className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 text-xs font-medium transition-all"
+            className="hidden md:flex items-center gap-1 px-3 py-1.5 bg-[#EFECE6] text-[#1C1C1C] hover:bg-[#E5E1D8] border border-[#1C1C1C]/20 text-xs font-semibold uppercase tracking-wider transition-all"
             title="Calibrate Hand Sensitivity"
           >
-            <Target className="h-3.5 w-3.5 text-cyan-400" />
+            <Target className="h-3.5 w-3.5 text-[#8B4513]" />
             <span>Calibrate</span>
           </button>
 
@@ -219,7 +228,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="open-guide-btn"
             onClick={onOpenGuide}
-            className="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700 transition-colors"
+            className="p-2 bg-[#EFECE6] text-[#1C1C1C] hover:bg-[#E5E1D8] border border-[#1C1C1C]/20 transition-colors"
             title="Gesture Reference Guide"
           >
             <BookOpen className="h-4 w-4" />
@@ -229,17 +238,17 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="open-shortcuts-btn"
             onClick={onOpenShortcuts}
-            className="hidden sm:flex p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700 transition-colors"
+            className="hidden sm:flex p-2 bg-[#EFECE6] text-[#1C1C1C] hover:bg-[#E5E1D8] border border-[#1C1C1C]/20 transition-colors"
             title="Keyboard Shortcuts"
           >
             <Keyboard className="h-4 w-4" />
           </button>
 
-          {/* Settings Button */}
+          {/* Settings */}
           <button
             id="open-settings-btn"
             onClick={onOpenSettings}
-            className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 transition-colors"
+            className="p-2 bg-[#1C1C1C] text-[#F9F7F2] hover:bg-[#1C1C1C]/80 border border-[#1C1C1C] transition-colors"
             title="Settings (Hotkey: S)"
           >
             <Settings className="h-4 w-4" />
@@ -249,3 +258,4 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
+
